@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040D21">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>Đường Đến Vinh Quang | 11A1</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #F8FAFC;
+      --muted: #A7BCD3;
+      --night: #040D21;
+      --panel: #0A2463;
+      --panel-deep: #04153B;
+      --line: #004E98;
+      --cyan: #00D4FF;
+      --gold: #FFB703;
+      --green: #00C853;
+      --red: #D50000;
+      --display: "Montserrat", "Be Vietnam Pro", "Segoe UI", sans-serif;
+      --body: "Inter", "Be Vietnam Pro", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--night); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font: 18px/1.55 var(--body);
+      background:
+        radial-gradient(ellipse at 50% -28%, rgba(0,212,255,.16), transparent 54%),
+        repeating-radial-gradient(circle at 50% 40%, transparent 0 150px, rgba(0,212,255,.035) 151px 152px, transparent 153px 248px),
+        linear-gradient(145deg, #040D21 8%, #07183A 53%, #040D21 100%);
+    }
+    body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(115deg, transparent 0 47%, rgba(0,212,255,.035) 49%, transparent 51% 100%); background-size: 220% 100%; animation: studio-scan 18s linear infinite; }
+    @keyframes studio-scan { to { background-position: -220% 0; } }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app-shell { position: relative; z-index: 1; min-height: 100vh; padding: clamp(24px, 3vw, 54px) clamp(20px, 5vw, 96px) 220px; }
+    .app-shell.contestant-view { padding-bottom: 28px; }
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1728px; margin: 0 auto; padding: 5px 0 18px;
+      border-bottom: 1px solid var(--line); color: var(--muted);
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; color: var(--ink); }
+    .brand-mark { width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 14px rgba(255,183,3,.65); }
+    .view-tag { color: var(--cyan); }
+    .masthead-action { min-height: 36px; padding: 7px 12px; border: 1px solid rgba(255,183,3,.6); background: rgba(255,183,3,.1); color: var(--gold); cursor: pointer; font-size: 13px; font-weight: 800; }
+    .masthead-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+    .masthead-link:hover { color: var(--cyan); }
+    main { max-width: 1728px; min-height: calc(100vh - 240px); margin: auto; }
+    .scene { min-height: 62vh; display: grid; align-content: center; position: relative; }
+    .scene.scene-enter { animation: enter .48s ease both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .intro-scene { text-align: center; justify-items: center; overflow: hidden; }
+    .intro-scene::before, .intro-scene::after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(0,212,255,.2); border-radius: 50%; }
+    .intro-scene::before { width: min(58vw, 680px); aspect-ratio: 1; }
+    .intro-scene::after { width: min(42vw, 500px); aspect-ratio: 1; border-color: rgba(255,183,3,.35); }
+    .eyebrow { color: var(--cyan); font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    .show-title { max-width: 1000px; margin: 14px 0 12px; font: 800 clamp(54px, 8vw, 112px)/.98 var(--display); letter-spacing: 0; }
+    .show-title span { display: block; color: var(--gold); font-style: normal; }
+    .edition { color: var(--muted); font-size: 16px; letter-spacing: 4px; text-transform: uppercase; }
+    .section-heading { margin: 12px 0 28px; font: 500 clamp(38px, 5vw, 68px)/1.08 var(--display); }
+    .section-heading em { color: var(--cyan); font-weight: 700; font-style: normal; }
+    .section-top { margin-bottom: 26px; }
+    .contestant-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .contestant-tile { position: relative; min-height: 245px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: linear-gradient(135deg, rgba(10,36,99,.92), rgba(4,21,59,.92)); border: 1px solid rgba(0,212,255,.4); box-shadow: inset 0 0 22px rgba(0,212,255,.04); backdrop-filter: blur(12px); }
+    .contestant-tile:nth-child(2n) { background: linear-gradient(135deg, rgba(10,36,99,.92), rgba(4,21,59,.92)); }
+    .contestant-tile::after { content: attr(data-number); position: absolute; right: 12px; bottom: -48px; color: rgba(255,255,255,.035); font: 180px/.9 var(--display); }
+    .contestant-tile h3 { margin: 0; font: 700 24px var(--display); text-transform: uppercase; }
+    .contestant-tile p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .contestant-tile .tile-score { margin: 8px 0 0; color: var(--gold); font: 800 36px/1 var(--display); font-variant-numeric: tabular-nums; }
+    .contestant-tile.is-self { border-color: var(--gold); box-shadow: inset 0 0 24px rgba(255,183,3,.16), 0 0 20px rgba(255,183,3,.14); }
+    .rule-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 48px; align-items: center; }
+    .rule-copy { max-width: 790px; color: #DCE8F5; font-size: 20px; }
+    .rule-copy p { margin-bottom: 16px; }
+    .rule-copy strong { color: var(--ink); }
+    .rule-copy .highlight { color: var(--gold); }
+    .rule-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .rule-stat { min-height: 125px; padding: 17px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .rule-stat b { display: block; color: var(--gold); font: 800 46px var(--display); font-variant-numeric: tabular-nums; }
+    .rule-stat span { color: var(--muted); font-size: 15px; }
+    .play-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 30px; align-items: start; }
+    .question-panel { min-height: 350px; padding: clamp(24px, 5vw, 56px); display: flex; flex-direction: column; justify-content: center; color: var(--ink); border: 2px solid transparent; background: linear-gradient(135deg, rgba(10,36,99,.92), rgba(4,21,59,.92)) padding-box, linear-gradient(135deg, var(--cyan), #004E98) border-box; backdrop-filter: blur(12px); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+    .question-meta { display: flex; justify-content: space-between; gap: 14px; color: var(--cyan); font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .question-text { max-width: 900px; margin: 28px 0; font: 600 clamp(28px, 4vw, 42px)/1.25 var(--body); }
+    .player-name { color: var(--muted); font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .response-box { display: flex; gap: 9px; margin-top: 8px; }
+    .response-box input { min-width: 0; flex: 1; padding: 13px 15px; border: 1px solid rgba(0,212,255,.55); border-radius: 0; background: #04153B; color: var(--ink); outline: none; }
+    .response-box input:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,212,255,.18); }
+    .response-box button, .skip-button { border: 1px solid var(--cyan); padding: 12px 18px; background: var(--cyan); color: #040D21; cursor: pointer; font-weight: 800; }
+    .skip-button { min-height: 44px; margin-top: 9px; padding: 10px 14px; border: 1px solid rgba(0,212,255,.55); background: rgba(4,21,59,.55); color: var(--cyan); cursor: pointer; font-weight: 800; text-align: left; }
+    .skip-button:hover { border-color: var(--gold); color: var(--gold); }
+    .submitted-note { margin: 14px 0 0; color: var(--green); font-weight: 700; }
+    .wait-note { padding: 20px; border: 1px dashed rgba(0,212,255,.6); color: #DCE8F5; }
+    .timer-box { padding: 22px; background: linear-gradient(135deg, rgba(10,36,99,.88), rgba(4,21,59,.88)); border: 1.5px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1px rgba(0,212,255,.32), 0 0 24px rgba(0,212,255,.08); backdrop-filter: blur(12px); }
+    .timer-label { color: var(--muted); font-size: 16px; letter-spacing: .5px; text-transform: uppercase; }
+    .timer-value { margin: 2px 0 13px; color: var(--cyan); font: 800 76px/.95 var(--display); font-variant-numeric: tabular-nums; }
+    .progress-track { height: 4px; background: #04153B; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width .4s linear; }
+    .timer-box.is-urgent .timer-value { color: var(--red); }
+    .timer-box.is-urgent .progress-fill { background: var(--red); }
+    .round-status { margin-top: 20px; color: var(--muted); font-size: 15px; }
+    .round-status strong { color: var(--cyan); }
+    .response-status { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .response-status span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 13px; text-transform: uppercase; }
+    .response-status b { font-size: 17px; }
+    .result-scene { text-align: center; justify-items: center; }
+    .result-score { margin: 6px 0 18px; color: var(--gold); font: 800 120px/.95 var(--display); font-variant-numeric: tabular-nums; }
+    .result-subtitle { color: var(--muted); font-size: 20px; }
+    .r2-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 20px; align-items: start; }
+    .r2-panel { min-width: 0; padding: 18px; border: 1px solid rgba(0,212,255,.35); background: linear-gradient(135deg, rgba(10,36,99,.9), rgba(4,21,59,.94)); backdrop-filter: blur(12px); }
+    .r2-row-list { display: grid; gap: 10px; }
+    .r2-row-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 76px; padding: 12px; border: 1px solid rgba(0,212,255,.28); background: rgba(4,21,59,.7); }
+    .r2-row-card.active { border-color: var(--gold); box-shadow: inset 0 0 22px rgba(255,183,3,.12); }
+    .r2-row-card.open { border-color: var(--green); }
+    .r2-row-card.missed { opacity: .65; }
+    .r2-row-number { display: grid; place-items: center; width: 44px; aspect-ratio: 1; background: var(--panel); color: var(--cyan); font: 800 26px var(--display); }
+    .r2-row-card.open .r2-row-number { background: var(--green); color: var(--night); }
+    .r2-row-title { margin: 0; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .r2-row-cells { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .r2-row-cell { display: grid; place-items: center; width: clamp(28px, 2.8vw, 42px); aspect-ratio: 1; border: 1.5px solid rgba(0,212,255,.45); background: rgba(10,36,99,.85); color: transparent; font: 800 clamp(15px, 1.8vw, 22px)/1 var(--display); text-transform: uppercase; user-select: none; }
+    .r2-row-card.active .r2-row-cell { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,183,3,.22); background: rgba(255,183,3,.1); }
+    .r2-row-card.missed .r2-row-cell { border-color: rgba(167,188,211,.25); background: rgba(4,13,33,.7); }
+    .r2-row-cell.is-open { border-color: var(--green); background: rgba(0,200,83,.2); color: #F8FAFC; text-shadow: 0 0 10px rgba(0,200,83,.35); }
+    .r2-row-cell.is-open.is-space { border-color: rgba(0,200,83,.45); background: rgba(0,200,83,.07); color: transparent; }
+    .r2-row-card.just-opened .r2-row-cell { animation: cell-flip .48s cubic-bezier(.22, .8, .28, 1) both; animation-delay: calc(var(--cell-i, 0) * 55ms); }
+    @keyframes cell-flip { 0% { transform: rotateX(90deg) scale(.86); opacity: .25; } 60% { transform: rotateX(-12deg) scale(1.06); opacity: 1; } 100% { transform: rotateX(0deg) scale(1); opacity: 1; } }
+    .r2-puzzle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border: 2px solid rgba(0,212,255,.8); background: #04153B; box-shadow: 0 0 24px rgba(0,212,255,.16); }
+    .r2-puzzle-piece { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; background-image: url("hinhanhvong2.jpg"); background-size: 200% 200%; background-repeat: no-repeat; }
+    .r2-puzzle-piece:nth-child(1) { background-position: left top; }
+    .r2-puzzle-piece:nth-child(2) { background-position: right top; }
+    .r2-puzzle-piece:nth-child(3) { background-position: left bottom; }
+    .r2-puzzle-piece:nth-child(4) { background-position: right bottom; }
+    .r2-puzzle-piece:not(.revealed) { background-image: none; background-color: #07183A; }
+    .r2-puzzle-piece:not(.revealed)::before { position: absolute; inset: 0; content: ""; background: linear-gradient(135deg, rgba(10,36,99,.98), rgba(4,13,33,.98)); border: 1px solid rgba(0,212,255,.28); }
+    .r2-puzzle-piece span { position: relative; z-index: 1; color: var(--cyan); font: 800 clamp(20px, 3vw, 36px) var(--display); text-shadow: 0 0 18px rgba(0,212,255,.35); }
+    .r2-puzzle-piece.revealed span { display: none; }
+    .r2-control-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .r2-control-row button { min-height: 42px; padding: 8px 12px; border: 1px solid rgba(0,212,255,.48); background: rgba(4,21,59,.8); color: var(--cyan); cursor: pointer; font-weight: 800; }
+    .r2-control-row button:disabled { opacity: .35; cursor: not-allowed; }
+    .r2-control-row button.primary { border-color: var(--gold); background: var(--gold); color: var(--night); }
+    .r2-control-row button.is-open { border-color: var(--green); background: rgba(0,200,83,.16); color: #A6F4C5; }
+    .r2-answer-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
+    .r2-answer-form input { min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(0,212,255,.55); background: #04153B; color: var(--ink); }
+    .r2-answer-form button { min-height: 46px; padding: 10px 14px; border: 1px solid var(--cyan); background: var(--cyan); color: var(--night); cursor: pointer; font-weight: 800; }
+    .r2-answer-form button:disabled { opacity: .4; cursor: not-allowed; }
+    .r2-buzz-panel { margin-top: 12px; }
+    .r2-buzz-button { width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid var(--gold); background: var(--gold); color: var(--night); cursor: pointer; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+    .r2-buzz-button:hover { filter: brightness(1.06); box-shadow: 0 0 18px rgba(255,183,3,.28); }
+    .r2-answer-card { padding: 12px; border: 1px solid rgba(0,212,255,.25); background: rgba(4,21,59,.55); }
+    .r2-answer-card + .r2-answer-card { margin-top: 8px; }
+    .r2-public-answers { display: grid; gap: 7px; margin: 14px 0; }
+    .r2-public-answer { padding: 10px 12px; border-left: 3px solid rgba(0,212,255,.55); background: rgba(4,21,59,.55); }
+    .r2-public-answer.correct { border-color: var(--green); }
+    .r2-public-answer.wrong { border-color: var(--red); }
+    .r2-public-answer.eliminated { opacity: .45; filter: grayscale(.7); }
+    .r2-public-answer strong { display: block; color: var(--cyan); font-size: 14px; text-transform: uppercase; }
+    .r2-public-answer span { display: block; margin-top: 4px; color: var(--ink); font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .r2-correct-select { display: flex; align-items: center; gap: 10px; min-height: 42px; margin-top: 8px; padding: 8px 10px; border: 1px solid rgba(0,212,255,.22); background: rgba(4,21,59,.4); cursor: pointer; user-select: none; }
+    .r2-correct-select:has(input:checked) { border-color: var(--green); background: rgba(0,200,83,.14); color: #D1FAE5; }
+    .r2-correct-select input { width: 20px; height: 20px; accent-color: var(--green); cursor: pointer; }
+    .r2-admin-puzzle { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(0,212,255,.2); }
+    .r2-answer-card.correct { border-color: var(--green); }
+    .r2-answer-card.wrong { border-color: var(--red); }
+    .r2-answer-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 14px; }
+    .r2-answer-value { margin: 6px 0 0; color: var(--ink); font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .r2-keyword-slots { display: flex; justify-content: center; gap: 6px; margin: 16px 0; }
+    .r2-keyword-slots span { display: grid; place-items: center; width: clamp(28px, 4vw, 46px); aspect-ratio: 1; border-bottom: 3px solid var(--gold); color: var(--gold); font: 800 clamp(18px, 2.8vw, 32px) var(--display); }
+    .r2-live-status { margin-top: 12px; color: var(--muted); font-size: 16px; }
+    .r2-live-status strong { color: var(--gold); }
+    .scoreboard { position: fixed; z-index: 5; right: clamp(20px, 5vw, 96px); bottom: clamp(14px, 3.5vh, 38px); left: clamp(20px, 5vw, 96px); padding: 0; background: transparent; border: 0; }
+    .scoreboard-head { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .scoreboard-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .score-item { min-width: 0; min-height: 88px; padding: 10px 16px 8px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; background: linear-gradient(135deg, rgba(10,36,99,.94), rgba(4,21,59,.94)) padding-box, linear-gradient(135deg, rgba(0,212,255,.7), #004E98) border-box; border: 1.5px solid transparent; backdrop-filter: blur(12px); }
+    .score-item.active { box-shadow: inset 0 0 0 1px var(--cyan), 0 0 20px rgba(0,212,255,.25); }
+    .score-item.eliminated { opacity: .42; filter: grayscale(.75); background: linear-gradient(135deg, rgba(10,22,52,.78), rgba(4,13,33,.82)) padding-box, linear-gradient(135deg, rgba(213,0,0,.45), rgba(167,188,211,.2)) border-box; }
+    .score-item-status { display: block; margin-top: 2px; color: #ff8a8a; font-size: 13px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+    .admin-score-row.eliminated .admin-score-identity { opacity: .5; }
+    .score-item.score-pop, .admin-score-row.score-pop .admin-score-identity { animation: score-award 1.35s ease-out; }
+    .score-item.score-pop .score-item-points, .admin-score-row.score-pop .admin-score-identity b { color: #FFF4C2; text-shadow: 0 0 22px var(--gold); }
+    .score-item-name { display: block; min-width: 0; overflow: hidden; color: var(--ink); font-size: 16px; font-weight: 700; letter-spacing: .5px; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .score-item-points { grid-column: 2; grid-row: 1 / span 2; color: var(--gold); font: 800 50px/1 var(--display); font-variant-numeric: tabular-nums; }
+    .admin-shell { max-width: 1728px; margin: 25px auto; }
+    .admin-title { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .admin-title h1 { margin: 4px 0 0; font: 700 40px var(--display); }
+    .admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+    .admin-panel { padding: 22px; background: linear-gradient(135deg, rgba(10,36,99,.88), rgba(4,21,59,.92)); border: 1.5px solid rgba(0,212,255,.35); box-shadow: inset 0 0 20px rgba(0,212,255,.035); backdrop-filter: blur(12px); }
+    .admin-panel + .admin-panel { margin-top: 16px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+    .admin-question { margin: 10px 0; font: 600 29px/1.25 var(--body); }
+    .admin-answer { margin: 10px 0 0; padding: 12px; background: rgba(255,183,3,.1); color: var(--gold); font-size: 18px; }
+    .answer-reveal { margin: 18px 0 0; padding: clamp(18px, 2.4vw, 32px); border: 2px solid rgba(255,183,3,.8); background: linear-gradient(135deg, rgba(255,183,3,.2), rgba(10,36,99,.9)); color: #FFF4C2; font-size: clamp(28px, 3.2vw, 48px); font-weight: 800; line-height: 1.15; text-shadow: 0 0 24px rgba(255,183,3,.25); box-shadow: 0 0 36px rgba(255,183,3,.2), inset 0 0 28px rgba(255,183,3,.08); animation: answer-arrive .35s ease-out both; }
+    .answer-reveal small { display: block; margin-bottom: 10px; color: var(--cyan); font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; }
+    @keyframes answer-arrive { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+    @keyframes score-award { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.07); box-shadow: 0 0 0 3px var(--gold), 0 0 46px rgba(255,183,3,.8); } 65% { transform: scale(1.035); box-shadow: 0 0 0 2px var(--gold), 0 0 30px rgba(255,183,3,.5); } }
+    .admin-response { margin: 14px 0 0; padding: 13px; border-left: 3px solid var(--cyan); background: rgba(4,21,59,.75); }
+    .admin-response small { display: block; margin-bottom: 3px; color: var(--muted); text-transform: uppercase; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .control-button { min-height: 44px; padding: 10px 16px; border: 1px solid rgba(0,212,255,.55); background: rgba(4,21,59,.6); cursor: pointer; font-size: 15px; font-weight: 800; }
+    .control-button:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0,212,255,.18); }
+    .control-button.primary { border-color: var(--gold); background: var(--gold); color: #040D21; }
+    .control-button.danger { border-color: var(--red); color: #ff7777; }
+    .control-button:disabled { opacity: .4; cursor: not-allowed; }
+    .admin-score-list { display: grid; gap: 9px; }
+    .admin-score-row { display: grid; gap: 7px; padding: 10px 0; border-bottom: 1px solid rgba(0,212,255,.2); }
+    .admin-score-identity { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
+    .admin-score-row.current { color: var(--cyan); }
+    .admin-score-row b { font-variant-numeric: tabular-nums; }
+    .score-adjust-controls { display: grid; grid-template-columns: minmax(0, 1fr) 42px 42px; gap: 6px; }
+    .score-adjust-controls input { width: 100%; min-width: 0; min-height: 38px; padding: 5px 8px; border: 1px solid rgba(0,212,255,.35); background: #04153B; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .score-adjust-controls button { min-height: 38px; border: 1px solid rgba(0,212,255,.45); background: rgba(4,21,59,.8); color: var(--cyan); cursor: pointer; font-size: 18px; font-weight: 800; }
+    .score-adjust-controls button:hover { border-color: var(--gold); color: var(--gold); }
+    .link-list { display: grid; gap: 8px; }
+    .link-list a { padding: 10px 12px; border: 1px solid rgba(0,212,255,.28); color: #DCE8F5; font-size: 14px; text-decoration: none; }
+    .link-list a:hover { border-color: var(--cyan); }
+    .stage-summary { color: var(--muted); font-size: 16px; }
+    .empty-state { padding: 30px; color: var(--muted); text-align: center; }
+    .toast { position: fixed; z-index: 10; top: 20px; left: 50%; transform: translateX(-50%); padding: 10px 16px; background: var(--gold); color: #040D21; font-size: 15px; font-weight: 800; animation: enter .2s ease both; }
+    @media (max-width: 850px) {
+      .app-shell { padding: 14px 16px 240px; }
+      .contestant-grid { grid-template-columns: repeat(2, 1fr); }
+      .contestant-tile { min-height: 190px; }
+      .rule-layout, .play-layout, .admin-grid { grid-template-columns: 1fr; }
+      .rule-layout { gap: 24px; }
+      .timer-box { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; align-items: center; }
+      .timer-label, .progress-track, .round-status, .response-status { grid-column: 1 / -1; }
+      .timer-value { grid-row: 2; }
+      .scoreboard { left: 16px; right: 16px; bottom: 10px; }
+      .scoreboard-head { font-size: 11px; }
+      .scoreboard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .score-item { min-height: 56px; padding: 6px 10px; }
+      .score-item-name { font-size: 13px; }
+      .score-item-points { font-size: 31px; }
+      .admin-shell { margin: 16px auto; }
+      .r2-layout { grid-template-columns: 1fr; }
+      .r2-puzzle-grid { max-width: 600px; margin: auto; }
+    }
+    @media (max-width: 480px) {
+      .app-shell { padding-bottom: 190px; }
+      .app-shell.contestant-view { padding-bottom: 22px; }
+      .masthead { font-size: 11px; letter-spacing: 1px; }
+      .show-title { font-size: 54px; }
+      .contestant-tile { padding: 14px; min-height: 172px; }
+      .contestant-tile h3 { font-size: 22px; }
+      .question-panel { padding: 22px; }
+      .response-box { flex-direction: column; }
+      .response-box button { min-height: 44px; }
+      .admin-title { align-items: start; flex-direction: column; }
+      .admin-panel { padding: 16px; }
+      .result-score { font-size: 94px; }
+      .r2-panel { padding: 14px; }
+      .r2-row-cell { width: 26px; font-size: 14px; }
+      .r2-control-row button { flex: 1 1 calc(50% - 7px); min-height: 48px; }
+      .r2-answer-form { grid-template-columns: minmax(0, 1fr); }
+      .r2-answer-form button, .r2-buzz-button { min-height: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    // Edit these names in code before the show begins.
+    const CONTESTANTS = [
+      { name: "Nguyễn Đăng Khoa" },
+      { name: "Thí sinh 2" },
+      { name: "Thí sinh 3" },
+      { name: "Thí sinh 4" }
+    ];
+    const QUESTION_SETS = [
+      [
+        ["Lý 11", "Đại lượng đặc trưng cho độ lệch pha ban đầu của dao động điều hòa là gì?", "Pha ban đầu"],
+        ["Hóa 10", "Hạt mang điện tích âm trong vỏ nguyên tử là hạt gì?", "Electron"],
+        ["Toán 11", "Tập xác định của hàm số y = tan x loại bỏ các giá trị nào?", "π/2 + kπ, k ∈ ℤ"],
+        ["Sử 11", "Quốc gia nào mở đầu kỉ nguyên chinh phục vũ trụ của loài người năm 1961?", "Liên Xô"],
+        ["Địa 10", "Dụng cụ dùng để đo khí áp là gì?", "Khí áp kế"],
+        ["Sinh 11", "Sắc tố quang hợp chủ yếu tạo nên màu xanh của lá cây là gì?", "Diệp lục (Chlorophyll)"],
+        ["Văn 10", "Tác giả của tập thơ Quốc âm thi tập là ai?", "Nguyễn Trãi"],
+        ["Tin 10", "Đơn vị nhỏ nhất để đo dung lượng thông tin là gì?", "Bit"],
+        ["Anh 11", "Synonym of ‘advantage’ is:", "Benefit"],
+        ["Thời sự", "Tỉnh/thành phố nào của Việt Nam có diện tích lớn nhất cả nước?", "Nghệ An"]
+      ],
+      [
+        ["Toán 10", "Đường thẳng vuông góc với một đoạn thẳng tại trung điểm của nó gọi là gì?", "Đường trung trực"],
+        ["Lý 10", "Đơn vị đo động lượng trong hệ SI là gì?", "kg·m/s"],
+        ["Hóa 11", "Chất khí nào chiếm tỉ lệ thể tích lớn nhất trong không khí khô?", "Nitơ (N₂)"],
+        ["Sử 10", "Kinh đô của nhà Hồ đặt ở tỉnh nào hiện nay?", "Thanh Hóa"],
+        ["Địa 11", "Ngôn ngữ chính thức phổ biến nhất ở khu vực Mỹ Latinh là tiếng gì?", "Tiếng Tây Ban Nha"],
+        ["Sinh 10", "Quá trình phân chia nhân tạo ra các giao tử ở sinh vật sinh sản hữu tính gọi là gì?", "Giảm phân"],
+        ["Văn 11", "Nhà thơ được mệnh danh là ‘ông hoàng thơ tình’ của phong trào Thơ mới là ai?", "Xuân Diệu"],
+        ["KT-PL 11", "Người lao động mất việc làm và đang tích cực tìm việc thuộc tình trạng gì?", "Thất nghiệp"],
+        ["Anh 10", "Past participle of ‘sing’ is:", "Sung"],
+        ["Thời sự", "Di sản thiên nhiên thế giới vịnh Hạ Long thuộc tỉnh nào?", "Quảng Ninh"]
+      ],
+      [
+        ["Lý 11", "Khoảng cách giữa hai gợn sóng liên tiếp trên mặt nước bằng bao nhiêu bước sóng?", "Một bước sóng"],
+        ["Hóa 10", "Liên kết hóa học được hình thành bằng lực hút tĩnh điện giữa các ion trái dấu là gì?", "Liên kết ion"],
+        ["Toán 11", "Dãy số có số hạng sau bằng số hạng trước cộng với một số không đổi gọi là gì?", "Cấp số cộng"],
+        ["Sử 11", "Vị vua yêu nước nào đã ban chiếu Cần vương năm 1885?", "Vua Hàm Nghi"],
+        ["Địa 10", "Lớp khí quyển sát mặt đất nhất, nơi diễn ra hầu hết hiện tượng thời tiết là tầng nào?", "Tầng đối lưu"],
+        ["Sinh 11", "Cơ quan trao đổi khí của cá xương là gì?", "Mang"],
+        ["Văn 10", "Thể loại văn học dân gian kể về các vị thần sáng tạo thế giới gọi là gì?", "Thần thoại"],
+        ["Tin 11", "Phần mềm độc hại tự nhân bản và lây lan qua mạng máy tính gọi chung là gì?", "Mã độc (Malware / Virus)"],
+        ["Anh 11", "Antonym of ‘temporary’ is:", "Permanent"],
+        ["Thời sự", "Tuyến đường sắt đô thị đầu tiên đi vào vận hành thương mại tại Hà Nội tên là gì?", "Cát Linh – Hà Đông"]
+      ],
+      [
+        ["Toán 10", "Đồ thị của hàm số bậc hai y = ax² + bx + c (a ≠ 0) là đường gì?", "Đường parabol"],
+        ["Lý 10", "Lực cản trở chuyển động lăn của một vật trên bề mặt vật khác gọi là gì?", "Lực ma sát lăn"],
+        ["Hóa 11", "Tên gọi thông thường của hợp chất CH₄ là gì?", "Khí metan"],
+        ["Sử 10", "Triều đại nào đã đánh bại quân Nguyên – Mông cả ba lần vào thế kỉ XIII?", "Nhà Trần"],
+        ["Địa 11", "Đảo lớn nhất của Nhật Bản là đảo nào?", "Đảo Hôn-su (Honshu)"],
+        ["Sinh 10", "Đơn phân cấu tạo nên phân tử prôtêin là gì?", "Axit amin"],
+        ["Văn 11", "Quê hương của nhà văn Nam Cao thuộc tỉnh nào hiện nay?", "Hà Nam"],
+        ["KT-PL 10", "Khoản đóng góp bắt buộc của công dân và doanh nghiệp vào ngân sách nhà nước gọi là gì?", "Thuế"],
+        ["Anh 10", "What is the noun form of ‘decide’?", "Decision"],
+        ["Thời sự", "Mạng viễn thông di động thế hệ thứ năm viết tắt là gì?", "Mạng 5G"]
+      ]
+    ];
+    const ROUND2_ROWS = [
+      { question: "Quần đảo của Việt Nam nằm ở phía Bắc Biển Đông, thuộc thành phố Đà Nẵng là quần đảo nào?", answer: "Hoàng Sa" },
+      { question: "Công trình tháp cao thường xây ở bờ biển hoặc đảo để phát sáng dẫn đường cho tàu thuyền gọi là gì?", answer: "Hải đăng" },
+      { question: "Tên một hòn đảo thuộc quần đảo Trường Sa gồm hai chữ: từ đầu là số đếm chỉ ba, từ sau là bình?", answer: "Ba Bình" },
+      { question: "Tỉnh ven biển miền Trung có thành phố biển Nha Trang và quản lý huyện đảo Trường Sa là tỉnh nào?", answer: "Khánh Hòa" }
+    ];
+    const ROUND2_ANSWER_SECONDS = 45;
+    const ROUND2_FINAL_HINT_SECONDS = 15;
+    const ROUND2_KEYWORD = "TRƯỜNG SA";
+    const ROUND2_FINAL_HINT = "Quần đảo biển đảo quan trọng ở phía Nam Biển Đông của nước ta, trùng tên với từ khóa vòng này.";
+    const STORE_KEY = "ddvg11a1-state-v1";
+    const DEFAULT_STATE = {
+      phase: "intro", player: 0, question: 0, scores: [0, 0, 0, 0], scoreFlashIndex: -1, scoreFlashIndices: [], scoreFlashUntil: 0,
+      judged: false, judgment: null, answerVisible: false, advanceAt: 0,
+      round2Mode: "intro", round2Picker: 0, round2Row: -1, round2AnswerVisible: false,
+      round2OpenRows: [false, false, false, false], round2PlayedRows: [false, false, false, false], round2RevealedPieces: [false, false, false, false],
+      round2Responses: ["", "", "", ""], round2Submitted: [false, false, false, false],
+      round2Judged: [false, false, false, false], round2Correct: [false, false, false, false], round2SelectedCorrect: [false, false, false, false],
+      round2Eliminated: [false, false, false, false], round2BuzzedBy: -1, round2BuzzAnswer: "",
+      round2Winner: -1, round2KeywordPoints: 0, round2FinalPoints: 20,
+      round2ResumeMode: "", round2ResumeTimer: false, round2ResumeDelay: 0,
+      seconds: 20, timerRunning: false
+    };
+    function viewFromPath() {
+      const path = (location.pathname.replace(/\/+$/, "") || "/").toLowerCase();
+      if (path === "/" || path === "/index.html" || path === "/khan-gia") return "audience";
+      if (path === "/admin" || path === "/dieu-khien") return "admin";
+      const playerPath = path.match(/^\/(?:thisinh|player)-(\d)$/);
+      if (playerPath) return `player-${playerPath[1]}`;
+      return "";
+    }
+    const params = new URLSearchParams(location.search);
+    const hashView = location.hash.replace("#", "");
+    const view = params.get("view") || hashView || viewFromPath() || "audience";
+    const playerMatch = view.match(/^player-(\d)$/);
+    const isAdmin = view === "admin";
+    const playerViewIndex = playerMatch ? Number(playerMatch[1]) - 1 : -1;
+    let state = loadState();
+    let timerId = null;
+    let advanceTimerId = null;
+    let toastTimer = null;
+    let lastSceneKey = "";
+    let lastOpenedRows = [false, false, false, false];
+    let channel = null;
+    try { channel = new BroadcastChannel("ddvg11a1-live"); } catch (_) { channel = null; }
+
+    function createFreshState() {
+      return structuredClone ? structuredClone(DEFAULT_STATE) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (!saved) return createFreshState();
+        const restored = { ...createFreshState(), ...JSON.parse(saved) };
+        if (restored.phase === "playing" && restored.seconds > 20) restored.seconds = 20;
+        return restored;
+      } catch (_) { return createFreshState(); }
+    }
+    function persistState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+      if (channel) channel.postMessage(state);
+    }
+    function publish() {
+      persistState();
+      render();
+      syncTimer();
+      syncAdvance();
+    }
+    function acceptState(next) {
+      if (!next || !Array.isArray(next.scores)) return;
+      const renderKeys = ["phase", "player", "question", "scores", "scoreFlashIndex", "scoreFlashIndices", "scoreFlashUntil", "judged", "judgment", "answerVisible", "advanceAt", "timerRunning", "round2Mode", "round2Picker", "round2Row", "round2AnswerVisible", "round2OpenRows", "round2PlayedRows", "round2RevealedPieces", "round2Responses", "round2Submitted", "round2Judged", "round2Correct", "round2SelectedCorrect", "round2Eliminated", "round2BuzzedBy", "round2BuzzAnswer", "round2Winner", "round2KeywordPoints", "round2FinalPoints"];
+      const needsRender = renderKeys.some(key => JSON.stringify(state[key]) !== JSON.stringify(next[key]));
+      state = { ...createFreshState(), ...next };
+      if (needsRender) render();
+      else updateClock();
+      syncTimer();
+      syncAdvance();
+    }
+    if (channel) channel.onmessage = event => acceptState(event.data);
+    window.addEventListener("storage", event => {
+      if (event.key === STORE_KEY && event.newValue) {
+        try { acceptState(JSON.parse(event.newValue)); } catch (_) {}
+      }
+    });
+    window.addEventListener("pagehide", persistState);
+    window.addEventListener("hashchange", () => location.reload());
+
+    function playerName(index) { return CONTESTANTS[index]?.name || `Thí sinh ${index + 1}`; }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
+    }
+    function isScoreFlashing(index) {
+      return state.scoreFlashUntil > Date.now() && (state.scoreFlashIndex === index || (Array.isArray(state.scoreFlashIndices) && state.scoreFlashIndices.includes(index)));
+    }
+    function scoreboard() {
+      const inRound2 = state.phase === "round2" || state.phase === "round2Result";
+      return `<aside class="scoreboard" aria-label="Điểm số thí sinh">
+        <div class="scoreboard-head"><span>Bảng điểm</span><span>${state.phase.startsWith("round2") ? "Vòng 2 · Ra khơi" : "Vòng 1 · Xuất phát"}</span></div>
+        <div class="scoreboard-list">${CONTESTANTS.map((contestant, index) => {
+          const eliminated = inRound2 && state.round2Eliminated[index];
+          const active = (state.phase === "playing" && state.player === index) || (state.phase === "round2" && state.round2BuzzedBy === index);
+          return `<div class="score-item ${active ? "active" : ""} ${eliminated ? "eliminated" : ""} ${isScoreFlashing(index) ? "score-pop" : ""}"><span class="score-item-name">${escapeHTML(contestant.name)}</span>${eliminated ? `<span class="score-item-status">Dừng vòng 2</span>` : ""}<b class="score-item-points">${state.scores[index] ?? 0}</b></div>`;
+        }).join("")}</div>
+      </aside>`;
+    }
+    function masthead(label) {
+      return `<header class="masthead"><div class="brand"><i class="brand-mark"></i><span>Đường Đến Vinh Quang</span></div><div class="brand"><span class="view-tag">${label}</span>${isAdmin ? `<a class="masthead-link" href="/admin" target="_blank">Admin ↗</a>` : ""}${isAdmin && !state.phase.startsWith("round2") ? `<button class="masthead-action" type="button" data-action="go-round2">Chuyển thẳng đến vòng 2 ↗</button>` : ""}</div></header>`;
+    }
+    function currentSceneKey() {
+      return state.phase === "playing" ? `${state.phase}|${state.player}|${state.question}` : state.phase;
+    }
+    function sceneClass(extra = "") {
+      const enter = currentSceneKey() !== lastSceneKey ? "scene-enter" : "";
+      return ["scene", enter, extra].filter(Boolean).join(" ");
+    }
+    function introScene() {
+      return `<section class="${sceneClass("intro-scene")}"><div class="eyebrow">Cuộc thi kiến thức · 11A1</div><h1 class="show-title">Đường Đến <span>Vinh Quang</span></h1><p class="edition">Phiên bản 11A1</p></section>`;
+    }
+    function contestantsScene() {
+      return `<section class="${sceneClass()}"><div class="section-top"><div class="eyebrow">Bốn gương mặt · Một hành trình</div><h2 class="section-heading">Xin chào các <em>thí sinh</em></h2></div><div class="contestant-grid">${CONTESTANTS.map((contestant, index) => `<article class="contestant-tile" data-number="0${index + 1}"><div class="eyebrow">Vị trí ${index + 1}</div><div><h3>${escapeHTML(contestant.name)}</h3><p>11A1</p></div></article>`).join("")}</div></section>`;
+    }
+    function round2IntroScene() {
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 2</div><h2 class="section-heading"><em>Ra khơi</em></h2><div class="r2-layout"><div class="r2-panel"><p class="rule-copy">Tư duy liên kết dữ kiện, giải mã bốn hàng ngang và bức ảnh ẩn để tìm Từ khóa bí mật.</p><div class="rule-stats"><div class="rule-stat"><b>45 giây</b><span>nhập đáp án mỗi hàng</span></div><div class="rule-stat"><b>+10</b><span>điểm cho mỗi đáp án đúng</span></div><div class="rule-stat"><b>60→20</b><span>điểm Từ khóa theo số hàng đã mở</span></div><div class="rule-stat"><b>15</b><span>giây cho gợi ý cuối</span></div></div><p class="rule-copy">Cả bốn thí sinh cùng nhập đáp án. Có thể bấm chuông Từ khóa bất kỳ lúc nào; trả lời sai sẽ bị loại khỏi phần còn lại của vòng này.</p></div><div class="r2-panel"><div class="panel-heading"><span>Ảnh gợi ý</span><span>4 mảnh đang che</span></div>${round2Puzzle()}<div class="r2-live-status">Từ khóa bí mật · 8 chữ cái</div></div></div></section>`;
+    }
+    function rulesScene() {
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 1</div><h2 class="section-heading"><em>Xuất phát</em></h2><div class="rule-layout"><div class="rule-copy"><p>Vòng khởi động giúp thí sinh tích lũy quỹ điểm ban đầu bằng phản xạ kiến thức nhanh.</p><p><strong>Thứ tự thi:</strong> lần lượt từ vị trí 1 đến vị trí 4 theo thứ tự đã bốc thăm.</p><p><strong>Luật chơi:</strong> mỗi câu có <strong class="highlight">20 giây</strong> để trả lời miệng. Mỗi thí sinh lần lượt trả lời đủ 10 câu hỏi.</p><p><strong>Cách tính điểm:</strong> mỗi câu đúng được <strong class="highlight">10 điểm</strong>; trả lời sai không bị trừ điểm. Thí sinh bấm “Bỏ qua” để chuyển câu ngay.</p><p><strong>Chấm điểm:</strong> quản trị viên xác nhận đúng hoặc sai theo câu trả lời miệng. Khi hết 20 giây, câu hiện tại được giữ cho đến khi quản trị viên xử lý.</p></div><div class="rule-stats"><div class="rule-stat"><b>20</b><span>giây mỗi câu</span></div><div class="rule-stat"><b>10</b><span>câu mỗi thí sinh</span></div><div class="rule-stat"><b>+10</b><span>điểm mỗi câu đúng</span></div><div class="rule-stat"><b>4</b><span>thí sinh thi lần lượt</span></div></div></div></section>`;
+    }
+    function playScene(interactive) {
+      const current = QUESTION_SETS[state.player][state.question];
+      const name = playerName(state.player);
+      const answerReveal = state.answerVisible
+        ? `<p class="answer-reveal"><small>${state.judged ? state.judgment === "correct" ? "Đúng · +10 điểm" : state.judgment === "skip" ? "Đã bỏ qua" : "Chưa chính xác" : "Đáp án"}</small>${escapeHTML(current[2])}</p>`
+        : "";
+      const playerAction = interactive
+        ? state.timerRunning && !state.judged
+          ? `<button class="skip-button" id="skip-question" type="button">Bỏ qua câu hỏi</button>`
+          : `<p class="submitted-note">${state.seconds === 0 ? "Hết giờ. Chờ quản trị viên xử lý câu này." : "Đã có kết quả. Đáp án đang được trình chiếu."}</p>`
+        : state.judged
+          ? `<p class="wait-note">${state.judgment === "correct" ? "Trả lời đúng · +10 điểm" : "Câu trả lời chưa chính xác"}</p>`
+          : "";
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 1 · Xuất phát</div><h2 class="section-heading">${escapeHTML(name)} <em>đang thi</em></h2><div class="play-layout"><article class="question-panel"><div class="question-meta"><span>Câu ${state.question + 1} / 10</span><span>${escapeHTML(current[0])}</span></div><p class="question-text">${escapeHTML(current[1])}</p>${answerReveal}${playerAction}</article><aside class="timer-box"><span class="timer-label">Thời gian còn lại</span><strong class="timer-value">${String(state.seconds).padStart(2, "0")}</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.max(0, Math.min(100, state.seconds / 20 * 100))}%"></div></div><div class="round-status">Câu hỏi <strong>${state.question + 1}</strong> trên 10<br>Đang thi: <strong>${escapeHTML(name)}</strong></div></aside></div></section>`;
+    }
+    function round2Puzzle() {
+      return `<div class="r2-puzzle-grid" aria-label="Ảnh gợi ý gồm bốn mảnh">${ROUND2_ROWS.map((row, index) => `<div class="r2-puzzle-piece ${state.round2RevealedPieces[index] ? "revealed" : ""}" aria-label="Mảnh ${index + 1} ${state.round2RevealedPieces[index] ? "đã lật" : "đang che"}"><span>${state.round2RevealedPieces[index] ? "✓" : index + 1}</span></div>`).join("")}</div>`;
+    }
+    function round2RowCards() {
+      return `<div class="r2-row-list">${ROUND2_ROWS.map((row, index) => {
+        const opened = state.round2OpenRows[index];
+        const justOpened = opened && !lastOpenedRows[index];
+        const played = state.round2PlayedRows?.[index] || opened;
+        const missed = played && !opened;
+        const active = state.round2Row === index && ["answer", "judging", "reveal"].includes(state.round2Mode);
+        const chars = [...row.answer.normalize("NFC").toUpperCase()];
+        const cells = chars.map((char, charIndex) => {
+          const isSpace = char === " ";
+          const cellClass = opened ? `is-open${isSpace ? " is-space" : ""}` : "";
+          return `<span class="r2-row-cell ${cellClass}" style="--cell-i:${charIndex}" aria-hidden="true">${opened && !isSpace ? escapeHTML(char) : ""}</span>`;
+        }).join("");
+        const title = opened
+          ? `Hàng ngang đã mở · ${chars.length} ô`
+          : active
+            ? `Hàng ngang ${index + 1} · ${chars.length} ô`
+            : missed
+              ? `Hàng ngang đã qua · ${chars.length} ô`
+              : `Hàng ngang ${index + 1} · ${chars.length} ô`;
+        return `<article class="r2-row-card ${opened ? "open" : ""} ${justOpened ? "just-opened" : ""} ${missed ? "missed" : ""} ${active ? "active" : ""}" aria-label="${title}"><div class="r2-row-number">${index + 1}</div><div><p class="r2-row-title">${title}</p><div class="r2-row-cells">${cells}</div></div></article>`;
+      }).join("")}</div>`;
+    }
+    function round2PublicAnswers() {
+      if (!["judging", "reveal"].includes(state.round2Mode)) return "";
+      return `<section class="r2-public-answers" aria-label="Đáp án đã gửi">${CONTESTANTS.map((contestant, index) => {
+        const status = !state.round2Submitted[index] ? (state.round2Eliminated[index] ? "Đã dừng vòng 2" : "Không gửi đáp án") : !state.round2Judged[index] ? "Chờ admin duyệt" : state.round2Correct[index] ? "Đúng · +10 điểm" : "Sai";
+        const className = `${state.round2Judged[index] ? (state.round2Correct[index] ? "correct" : "wrong") : ""} ${state.round2Eliminated[index] ? "eliminated" : ""}`.trim();
+        return `<article class="r2-public-answer ${className}"><strong>${escapeHTML(contestant.name)} · ${status}</strong><span>${escapeHTML(state.round2Responses[index] || "—")}</span></article>`;
+      }).join("")}</section>`;
+    }
+    function round2KeywordSlots() {
+      const letters = [...ROUND2_KEYWORD.replace(/\s/g, "")];
+      return `<div class="r2-keyword-slots" aria-label="Từ khóa gồm tám chữ cái">${letters.map((letter, index) => `<span>${state.phase === "round2Result" && state.round2Winner >= 0 ? letter : ""}</span>`).join("")}</div>`;
+    }
+    function round2PlayerAction(index) {
+      if (state.round2Eliminated[index]) return `<p class="r2-live-status"><strong>Bạn đã bị loại</strong> khỏi phần Ra khơi.</p>`;
+      if (state.phase === "round2Result") return `<p class="r2-live-status">${state.round2Winner === index ? "Bạn đã tìm ra Từ khóa!" : state.round2Winner >= 0 ? `${escapeHTML(playerName(state.round2Winner))} đã tìm ra Từ khóa.` : "Vòng Ra khơi đã kết thúc."}</p>`;
+      if (state.round2BuzzedBy >= 0) return `<p class="r2-live-status">${escapeHTML(playerName(state.round2BuzzedBy))} đang trả lời Từ khóa.</p>`;
+      const parts = [];
+      if (state.round2Mode === "choose") {
+        if (state.round2Picker === index) {
+          parts.push(`<p class="r2-live-status">Đến lượt bạn chọn một hàng ngang.</p><div class="r2-control-row">${ROUND2_ROWS.map((row, rowIndex) => `<button type="button" data-player-action="pick-row" data-row="${rowIndex}" ${state.round2OpenRows[rowIndex] || state.round2PlayedRows?.[rowIndex] ? "disabled" : ""}>Hàng ${rowIndex + 1}</button>`).join("")}</div>`);
+        } else parts.push(`<p class="r2-live-status">${escapeHTML(playerName(state.round2Picker))} đang chọn hàng ngang.</p>`);
+      }
+      if (state.round2Mode === "answer") {
+        parts.push(state.round2Submitted[index]
+          ? `<p class="r2-live-status">Đã ghi nhận câu trả lời của bạn.</p>`
+          : `<form class="r2-answer-form" data-player-form="row-answer"><input name="answer" maxlength="120" autocomplete="off" required placeholder="Nhập đáp án hàng ngang" aria-label="Đáp án hàng ngang"><button type="submit">Gửi đáp án</button></form>`);
+      }
+      if (state.round2BuzzedBy >= 0) {
+        parts.push(`<p class="r2-live-status">${escapeHTML(playerName(state.round2BuzzedBy))} đang trả lời Từ khóa.</p>`);
+      } else if (["choose", "answer", "judging", "reveal", "finalBuzz"].includes(state.round2Mode)) {
+        parts.push(`<div class="r2-buzz-panel"><button type="button" class="r2-buzz-button" data-player-action="buzz-keyword">Bấm chuông trả lời Từ khóa</button></div>`);
+      } else if (state.round2Mode === "finalHint") {
+        parts.push(`<p class="r2-live-status">Đọc gợi ý cuối và suy nghĩ: chuông mở sau ${state.seconds} giây.</p>`);
+      }
+      return parts.join("");
+    }
+    function round2Scene(interactive) {
+      const opened = state.round2OpenRows.filter(Boolean).length;
+      const revealedCount = state.round2RevealedPieces.filter(Boolean).length;
+      const picker = playerName(state.round2Picker);
+      const current = state.round2Row >= 0 ? ROUND2_ROWS[state.round2Row] : null;
+      let prompt = current && ["answer", "judging", "reveal"].includes(state.round2Mode)
+        ? `<p class="question-text">${escapeHTML(current.question)}</p>`
+        : state.round2Mode === "finalHint" || state.round2Mode === "finalBuzz"
+          ? `<p class="question-text">${escapeHTML(ROUND2_FINAL_HINT)}</p>`
+          : "";
+      prompt += round2PublicAnswers();
+      const result = state.round2Mode === "result"
+        ? `<p class="answer-reveal"><small>${state.round2Winner >= 0 ? `${escapeHTML(playerName(state.round2Winner))} tìm ra Từ khóa` : "Vòng Ra khơi kết thúc"}</small>${state.round2Winner >= 0 ? `${ROUND2_KEYWORD} · +${state.round2KeywordPoints} điểm` : "Không có thí sinh nào tìm ra Từ khóa."}</p>`
+        : "";
+      const buzzBanner = state.phase === "round2" && state.round2BuzzedBy >= 0
+        ? `<p class="answer-reveal"><small>Chuông Từ khóa</small>${escapeHTML(playerName(state.round2BuzzedBy))} đã bấm chuông</p>`
+        : "";
+      const timer = state.phase === "round2" && state.timerRunning
+        ? `<aside class="timer-box r2-timer"><span class="timer-label">${state.round2Mode === "answer" ? "Thời gian trả lời" : "Thời gian suy nghĩ"}</span><strong class="timer-value">${String(state.seconds).padStart(2, "0")}</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.max(0, Math.min(100, state.seconds / (state.round2Mode === "answer" ? ROUND2_ANSWER_SECONDS : ROUND2_FINAL_HINT_SECONDS) * 100))}%"></div></div></aside>`
+        : "";
+      const keywordPoints = state.round2Mode === "finalHint" || state.round2Mode === "finalBuzz" ? state.round2FinalPoints : opened <= 1 ? 60 : opened === 2 ? 40 : opened === 3 ? 30 : 20;
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 2 · Ra khơi</div><h2 class="section-heading">Giải mã <em>Từ khóa bí mật</em></h2><div class="r2-layout"><section class="r2-panel"><div class="panel-heading"><span>4 hàng ngang gợi ý</span><span>${opened}/4 đã mở</span></div>${timer}${round2RowCards()}${prompt}${state.round2AnswerVisible ? `<p class="answer-reveal"><small>Đáp án hàng ngang</small>${escapeHTML(current?.answer || "")}</p>` : ""}${buzzBanner}${result}${interactive ? round2PlayerAction(playerViewIndex) : state.round2BuzzedBy >= 0 ? `<p class="r2-live-status">Đang chờ ${escapeHTML(playerName(state.round2BuzzedBy))} trả lời miệng Từ khóa.</p>` : state.round2Mode === "choose" ? `<p class="r2-live-status">Đến lượt ${escapeHTML(picker)} chọn hàng ngang.</p>` : state.round2Mode === "answer" ? `<p class="r2-live-status">Cả bốn thí sinh đang gửi đáp án · ${state.round2Submitted.filter(Boolean).length}/4 đã gửi.</p>` : state.round2Mode === "judging" ? `<p class="r2-live-status">Quản trị viên đang duyệt các đáp án hàng ngang.</p>` : state.round2Mode === "finalHint" ? `<p class="r2-live-status">Gợi ý cuối · Còn ${state.seconds} giây suy nghĩ.</p>` : state.round2Mode === "finalBuzz" ? `<p class="r2-live-status">Các thí sinh còn quyền chơi có thể bấm chuông.</p>` : `<p class="r2-live-status">Đáp án đang được trình chiếu.</p>`}</section><section class="r2-panel"><div class="panel-heading"><span>Ảnh gợi ý</span><span>${revealedCount} / 4 mảnh</span></div>${round2Puzzle()}${round2KeywordSlots()}<div class="r2-live-status">${state.round2Eliminated.filter(Boolean).length} thí sinh đã bị loại · Điểm Từ khóa hiện tại: <strong>${keywordPoints}</strong></div></section></div></section>`;
+    }
+    function round2ScoreboardScene() {
+      const ranked = CONTESTANTS.map((contestant, index) => ({ contestant, score: state.scores[index] ?? 0, index })).sort((left, right) => right.score - left.score);
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 2 · Ra khơi</div><h2 class="section-heading">Tổng điểm <em>sau vòng 2</em></h2><div class="contestant-grid">${ranked.map((entry, rank) => `<article class="contestant-tile ${playerViewIndex === entry.index ? "is-self" : ""}" data-number="0${rank + 1}"><div class="eyebrow">${rank === 0 ? "Dẫn đầu" : `Vị trí ${rank + 1}`}${playerViewIndex === entry.index ? " · Bạn" : ""}</div><div><h3>${escapeHTML(entry.contestant.name)}</h3><p class="tile-score">${entry.score} điểm</p></div></article>`).join("")}</div>${state.round2Winner >= 0 ? `<p class="answer-reveal"><small>Từ khóa · +${state.round2KeywordPoints} điểm</small>${escapeHTML(playerName(state.round2Winner))} đã tìm ra ${ROUND2_KEYWORD}</p>` : ""}</section>`;
+    }
+    function playerResultScene() {
+      return `<section class="${sceneClass("result-scene")}"><div class="eyebrow">Hoàn thành lượt thi</div><h2 class="section-heading">${escapeHTML(playerName(state.player))}</h2><div class="result-score">${state.scores[state.player] || 0}</div><p class="result-subtitle">điểm sau vòng Xuất phát</p></section>`;
+    }
+    function finalScene() {
+      const ranked = CONTESTANTS.map((contestant, index) => ({ contestant, score: state.scores[index], index })).sort((a, b) => b.score - a.score);
+      return `<section class="${sceneClass()}"><div class="eyebrow">Kết quả vòng 1 · Xuất phát</div><h2 class="section-heading">Bảng điểm <em>chung cuộc</em></h2><div class="contestant-grid">${ranked.map((entry, rank) => `<article class="contestant-tile ${playerViewIndex === entry.index ? "is-self" : ""}" data-number="0${rank + 1}"><div class="eyebrow">${rank === 0 ? "Dẫn đầu" : `Vị trí ${rank + 1}`}${playerViewIndex === entry.index ? " · Bạn" : ""}</div><div><h3>${escapeHTML(entry.contestant.name)}</h3><p class="tile-score">${entry.score} điểm</p></div></article>`).join("")}</div></section>`;
+    }
+    function audienceContent() {
+      switch (state.phase) {
+        case "contestants": return contestantsScene();
+        case "rules": return rulesScene();
+        case "playing": return playScene(false);
+        case "round2Intro": return round2IntroScene();
+        case "round2": return round2Scene(false);
+        case "round2Result": return round2Scene(false);
+        case "round2Scoreboard": return round2ScoreboardScene();
+        case "playerResult": return playerResultScene();
+        case "final": return finalScene();
+        default: return introScene();
+      }
+    }
+    function audiencePage() {
+      const label = playerViewIndex >= 0 ? `Thí sinh ${playerViewIndex + 1}` : "Màn hình khán giả";
+      const active = playerViewIndex >= 0 && state.phase === "playing" && playerViewIndex === state.player;
+      const round2Player = playerViewIndex >= 0 && ["round2", "round2Result"].includes(state.phase);
+      const content = round2Player ? round2Scene(true) : playerViewIndex >= 0 && state.phase === "playing" ? playScene(active) : audienceContent();
+      return `<div class="app-shell ${playerViewIndex >= 0 ? "contestant-view" : ""}">${masthead(label)}<main>${content}</main>${playerViewIndex < 0 ? scoreboard() : ""}</div>`;
+    }
+    function activeQuestion() { return QUESTION_SETS[state.player][state.question]; }
+    function round2AdminPanel() {
+      const current = state.round2Row >= 0 ? ROUND2_ROWS[state.round2Row] : null;
+      const selectedCount = state.round2SelectedCorrect.filter((checked, index) => checked && state.round2Submitted[index] && !state.round2Judged[index]).length;
+      const controls = state.round2BuzzedBy >= 0 ? "" : state.round2Mode === "choose"
+        ? `<p class="stage-summary">${escapeHTML(playerName(state.round2Picker))} chọn một hàng chưa mở từ màn thí sinh hoặc tại đây.</p><div class="r2-control-row">${ROUND2_ROWS.map((row, index) => `<button type="button" data-action="round2-pick-row" data-row="${index}" ${state.round2OpenRows[index] || state.round2PlayedRows?.[index] ? "disabled" : ""}>Chọn hàng ${index + 1}</button>`).join("")}</div>`
+        : state.round2Mode === "answer"
+          ? `<p class="admin-question">${escapeHTML(current?.question || "")}</p><p class="stage-summary">Cả bốn thí sinh nhập đáp án độc lập · ${state.round2Submitted.filter(Boolean).length}/4 đã gửi.</p><div class="controls"><button class="control-button primary" data-action="round2-lock">Khóa đáp án và chấm ngay</button></div>`
+          : state.round2Mode === "judging"
+            ? `<p class="admin-answer">Đáp án chuẩn: ${escapeHTML(ROUND2_ROWS[state.round2Row].answer)}</p><div class="r2-admin-answers">${CONTESTANTS.map((contestant, index) => `<article class="r2-answer-card ${state.round2Judged[index] ? state.round2Correct[index] ? "correct" : "wrong" : ""}"><div class="r2-answer-meta"><strong>${index + 1}. ${escapeHTML(contestant.name)}</strong><span>${state.round2Submitted[index] ? state.round2Judged[index] ? state.round2Correct[index] ? "+10 điểm" : "Sai" : "Chờ chấm" : state.round2Eliminated[index] ? "Đã bị loại" : "Không trả lời"}</span></div><p class="r2-answer-value">${escapeHTML(state.round2Responses[index] || "—")}</p>${state.round2Submitted[index] && !state.round2Judged[index] ? `<label class="r2-correct-select"><input type="checkbox" data-action="round2-select-correct" data-player="${index}" ${state.round2SelectedCorrect[index] ? "checked" : ""}><span>Đáp án đúng · +10 điểm</span></label>` : ""}</article>`).join("")}</div><div class="controls"><button class="control-button primary" data-action="round2-award-selected">${selectedCount > 0 ? `Đúng · Cộng 10 điểm (${selectedCount} thí sinh) · Hiện đáp án` : "Không có đáp án đúng · Hiện đáp án"}</button></div>`
+              : state.round2Mode === "reveal"
+                ? `<p class="admin-question">${escapeHTML(current?.answer || "")}</p><p class="stage-summary">Đáp án đang trình chiếu; câu tiếp theo sau 4 giây.</p>`
+                : state.round2Mode === "finalHint"
+                  ? `<p class="admin-question">${escapeHTML(ROUND2_FINAL_HINT)}</p><p class="stage-summary">Gợi ý cuối · ${state.seconds} giây suy nghĩ; chuông mở khi đồng hồ về 0.</p>`
+                  : state.round2Mode === "finalBuzz"
+                    ? `<p class="admin-question">${escapeHTML(ROUND2_FINAL_HINT)}</p><label class="stage-summary" for="round2-final-points">Điểm Từ khóa cuối (10–20)</label><input id="round2-final-points" type="number" min="10" max="20" value="${state.round2FinalPoints}"><p class="stage-summary">Chỉ thí sinh chưa bị loại còn quyền bấm chuông.</p><div class="controls"><button class="control-button primary" data-action="round2-finish">Kết thúc vòng 2 →</button></div>`
+                    : "";
+      const buzzer = state.round2BuzzedBy >= 0
+        ? `<article class="r2-answer-card"><div class="panel-heading"><span>Chuông · ${escapeHTML(playerName(state.round2BuzzedBy))} bấm trước</span><span>Đáp án chuẩn: ${ROUND2_KEYWORD}</span></div><p class="r2-answer-value">Mời ${escapeHTML(playerName(state.round2BuzzedBy))} đứng lên trả lời miệng Từ khóa.</p><div class="r2-control-row"><button type="button" class="primary" data-action="round2-keyword-grade" data-correct="1">Đúng · +${state.round2ResumeMode === "finalBuzz" ? state.round2FinalPoints : state.round2OpenRows.filter(Boolean).length <= 1 ? 60 : state.round2OpenRows.filter(Boolean).length === 2 ? 40 : state.round2OpenRows.filter(Boolean).length === 3 ? 30 : 20} điểm</button><button type="button" data-action="round2-keyword-grade" data-correct="0">Sai · Ngừng cuộc chơi vòng 2</button><button type="button" data-action="round2-keyword-cancel">Hủy chuông</button></div></article>`
+        : "";
+      const puzzleControls = `<section class="r2-admin-puzzle"><div class="panel-heading"><span>Lật mảnh ảnh tùy ý</span><span>${state.round2RevealedPieces.filter(Boolean).length}/4</span></div>${round2Puzzle()}<div class="r2-control-row">${ROUND2_ROWS.map((row, index) => `<button type="button" data-action="round2-reveal-piece" data-piece="${index}" class="${state.round2RevealedPieces[index] ? "is-open" : ""}">${state.round2RevealedPieces[index] ? `Úp góc ${index + 1}` : `Lật góc ${index + 1}`}</button>`).join("")}</div>${state.round2Mode !== "finalBuzz" ? `<div class="controls"><button class="control-button danger" data-action="round2-finish">Kết thúc vòng 2 →</button></div>` : ""}</section>`;
+      return `<div class="panel-heading"><span>Ra khơi · ${state.round2Mode === "choose" ? "Chọn hàng ngang" : state.round2Mode === "answer" ? "Nhận đáp án" : state.round2Mode === "judging" ? "Chấm hàng ngang" : state.round2Mode === "finalHint" ? "Gợi ý cuối" : state.round2Mode === "finalBuzz" ? "Chuông cuối" : "Trình chiếu"}</span><span>${state.round2OpenRows.filter(Boolean).length}/4 mở${state.round2Mode === "answer" || state.round2Mode === "finalHint" ? ` · ${state.seconds}s` : ""}</span></div>${buzzer}${controls}${puzzleControls}`;
+    }
+    function nextRound2Picker(afterIndex) {
+      for (let offset = 1; offset <= CONTESTANTS.length; offset += 1) {
+        const index = (afterIndex + offset) % CONTESTANTS.length;
+        if (!state.round2Eliminated[index]) return index;
+      }
+      return -1;
+    }
+    function resetRound2Data() {
+      state.round2Mode = "intro";
+      state.round2Picker = 0;
+      state.round2Row = -1;
+      state.round2AnswerVisible = false;
+      state.round2OpenRows = [false, false, false, false];
+      state.round2PlayedRows = [false, false, false, false];
+      state.round2RevealedPieces = [false, false, false, false];
+      state.round2Responses = ["", "", "", ""];
+      state.round2Submitted = [false, false, false, false];
+      state.round2Judged = [false, false, false, false];
+      state.round2Correct = [false, false, false, false];
+      state.round2SelectedCorrect = [false, false, false, false];
+      state.round2Eliminated = [false, false, false, false];
+      state.round2BuzzedBy = -1;
+      state.round2BuzzAnswer = "";
+      state.round2Winner = -1;
+      state.round2KeywordPoints = 0;
+      state.round2FinalPoints = 20;
+      state.round2ResumeMode = "";
+      state.round2ResumeTimer = false;
+      state.round2ResumeDelay = 0;
+      state.round2AnswerVisible = false;
+      state.advanceAt = 0;
+      state.timerRunning = false;
+      state.seconds = 0;
+    }
+    function beginRound2() {
+      resetRound2Data();
+      state.phase = "round2";
+      state.round2Mode = "choose";
+      publish();
+    }
+    function chooseRound2Row(rowIndex) {
+      if (state.phase !== "round2" || state.round2Mode !== "choose" || state.round2BuzzedBy >= 0 || !Number.isInteger(rowIndex) || rowIndex < 0 || rowIndex >= ROUND2_ROWS.length || state.round2OpenRows[rowIndex] || state.round2PlayedRows?.[rowIndex]) return;
+      state.round2Row = rowIndex;
+      state.round2Picker = nextRound2Picker(state.round2Picker);
+      state.round2Mode = "answer";
+      state.round2Responses = ["", "", "", ""];
+      state.round2Submitted = [false, false, false, false];
+      state.round2Judged = [false, false, false, false];
+      state.round2Correct = [false, false, false, false];
+      state.round2SelectedCorrect = [false, false, false, false];
+      state.round2AnswerVisible = false;
+      state.seconds = ROUND2_ANSWER_SECONDS;
+      state.timerRunning = true;
+      state.advanceAt = 0;
+      publish();
+    }
+    function lockRound2Answers() {
+      if (state.phase !== "round2" || state.round2Mode !== "answer" || state.round2BuzzedBy >= 0) return;
+      state.timerRunning = false;
+      state.round2Mode = "judging";
+      state.round2Judged = state.round2Submitted.map(submitted => !submitted);
+      publish();
+    }
+    function submitRound2Answer(playerIndex, answer) {
+      if (state.phase !== "round2" || state.round2Mode !== "answer" || !state.timerRunning || state.round2Eliminated[playerIndex] || state.round2Submitted[playerIndex]) return;
+      const cleanAnswer = String(answer || "").trim();
+      if (!cleanAnswer) return;
+      state.round2Responses[playerIndex] = cleanAnswer;
+      state.round2Submitted[playerIndex] = true;
+      if (state.round2Submitted.every((submitted, index) => submitted || state.round2Eliminated[index])) {
+        lockRound2Answers();
+        return;
+      }
+      publish();
+    }
+    function selectRound2Correct(playerIndex, selected) {
+      if (state.phase !== "round2" || state.round2Mode !== "judging" || state.round2BuzzedBy >= 0 || !state.round2Submitted[playerIndex] || state.round2Judged[playerIndex]) return;
+      state.round2SelectedCorrect[playerIndex] = selected;
+      publish();
+    }
+    function awardSelectedRound2Answers() {
+      if (state.phase !== "round2" || state.round2Mode !== "judging" || state.round2BuzzedBy >= 0) return;
+      let awarded = false;
+      const flashed = [];
+      state.round2Submitted.forEach((submitted, index) => {
+        const correct = submitted && state.round2SelectedCorrect[index];
+        state.round2Judged[index] = true;
+        state.round2Correct[index] = correct;
+        if (!correct) return;
+        awarded = true;
+        state.scores[index] += 10;
+        flashed.push(index);
+      });
+      if (flashed.length > 0) {
+        state.scoreFlashIndex = flashed[flashed.length - 1];
+        state.scoreFlashIndices = flashed;
+        state.scoreFlashUntil = Date.now() + 1500;
+      }
+      if (!Array.isArray(state.round2PlayedRows)) state.round2PlayedRows = [...state.round2OpenRows];
+      if (state.round2Row >= 0) state.round2PlayedRows[state.round2Row] = true;
+      if (awarded && state.round2Row >= 0) {
+        state.round2OpenRows[state.round2Row] = true;
+        state.round2RevealedPieces[state.round2Row] = true;
+      }
+      state.round2SelectedCorrect = [false, false, false, false];
+      state.round2AnswerVisible = true;
+      state.round2Mode = "reveal";
+      state.advanceAt = Date.now() + 4000;
+      publish();
+    }
+    function revealRound2Piece(pieceIndex) {
+      if (state.phase !== "round2" || !Number.isInteger(pieceIndex) || pieceIndex < 0 || pieceIndex >= ROUND2_ROWS.length) return;
+      state.round2RevealedPieces[pieceIndex] = !state.round2RevealedPieces[pieceIndex];
+      publish();
+    }
+    function advanceRound2Reveal() {
+      state.round2AnswerVisible = false;
+      state.advanceAt = 0;
+      const allPlayed = state.round2OpenRows.every((open, index) => open || state.round2PlayedRows?.[index]);
+      if (allPlayed) {
+        state.round2Mode = "finalHint";
+        state.seconds = ROUND2_FINAL_HINT_SECONDS;
+        state.timerRunning = true;
+      } else {
+        state.round2Mode = "choose";
+        state.round2Row = -1;
+        if (state.round2Picker < 0 || state.round2Eliminated[state.round2Picker]) state.round2Picker = nextRound2Picker(state.round2Picker);
+        if (state.round2Picker < 0) {
+          state.phase = "round2Result";
+          state.round2Mode = "result";
+        }
+      }
+      publish();
+    }
+    function finishRound2() {
+      if (state.phase !== "round2") return;
+      state.phase = "round2Result";
+      state.round2Mode = "result";
+      state.round2BuzzedBy = -1;
+      state.round2BuzzAnswer = "";
+      state.round2ResumeMode = "";
+      state.round2ResumeTimer = false;
+      state.round2ResumeDelay = 0;
+      state.timerRunning = false;
+      state.advanceAt = 0;
+      publish();
+    }
+    function buzzRound2(playerIndex) {
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (saved) {
+          const latest = JSON.parse(saved);
+          if (latest && latest.phase === "round2" && latest.round2BuzzedBy >= 0) {
+            acceptState(latest);
+            return;
+          }
+        }
+      } catch (_) {}
+      const canBuzz = ["choose", "answer", "judging", "reveal", "finalBuzz"].includes(state.round2Mode);
+      if (state.phase !== "round2" || !canBuzz || state.round2Eliminated[playerIndex] || state.round2BuzzedBy >= 0) return;
+      state.round2BuzzedBy = playerIndex;
+      state.round2BuzzAnswer = "";
+      state.round2ResumeMode = state.round2Mode;
+      state.round2ResumeTimer = state.timerRunning;
+      state.round2ResumeDelay = state.round2Mode === "reveal" ? Math.max(0, state.advanceAt - Date.now()) : 0;
+      if (state.round2Mode === "reveal") state.advanceAt = 0;
+      state.timerRunning = false;
+      publish();
+    }
+    function cancelRound2Buzz() {
+      if (state.phase !== "round2" || state.round2BuzzedBy < 0) return;
+      state.round2BuzzedBy = -1;
+      state.round2BuzzAnswer = "";
+      state.round2Mode = state.round2ResumeMode || "choose";
+      state.timerRunning = state.round2ResumeTimer && state.seconds > 0;
+      if (state.round2Mode === "reveal") state.advanceAt = Date.now() + state.round2ResumeDelay;
+      state.round2ResumeMode = "";
+      state.round2ResumeTimer = false;
+      state.round2ResumeDelay = 0;
+      publish();
+    }
+    function judgeRound2Keyword(correct) {
+      if (state.phase !== "round2" || state.round2BuzzedBy < 0) return;
+      const playerIndex = state.round2BuzzedBy;
+      if (correct) {
+        const finalBuzz = state.round2ResumeMode === "finalBuzz";
+        const opened = state.round2OpenRows.filter(Boolean).length;
+        const points = finalBuzz ? Math.max(10, Math.min(20, Number(state.round2FinalPoints) || 20)) : opened <= 1 ? 60 : opened === 2 ? 40 : opened === 3 ? 30 : 20;
+        state.scores[playerIndex] += points;
+        state.scoreFlashIndex = playerIndex;
+        state.scoreFlashIndices = [playerIndex];
+        state.scoreFlashUntil = Date.now() + 1500;
+        state.round2Winner = playerIndex;
+        state.round2KeywordPoints = points;
+        state.round2Mode = "result";
+        state.phase = "round2Result";
+        state.advanceAt = 0;
+        state.timerRunning = false;
+      } else {
+        state.round2Eliminated[playerIndex] = true;
+        state.round2BuzzedBy = -1;
+        state.round2BuzzAnswer = "";
+        state.round2Mode = state.round2ResumeMode || "choose";
+        state.timerRunning = state.round2ResumeTimer && state.seconds > 0;
+        if (state.round2Mode === "reveal") state.advanceAt = Date.now() + state.round2ResumeDelay;
+        if (state.round2Mode === "choose" && state.round2Picker === playerIndex) state.round2Picker = nextRound2Picker(playerIndex);
+        if (state.round2Eliminated.every(Boolean)) {
+          state.phase = "round2Result";
+          state.round2Mode = "result";
+          state.timerRunning = false;
+          state.advanceAt = 0;
+        } else if (state.round2Mode === "answer" && state.round2Submitted.every((submitted, index) => submitted || state.round2Eliminated[index])) {
+          state.round2ResumeMode = "";
+          state.round2ResumeTimer = false;
+          state.round2ResumeDelay = 0;
+          lockRound2Answers();
+          return;
+        }
+      }
+      state.round2ResumeMode = "";
+      state.round2ResumeTimer = false;
+      state.round2ResumeDelay = 0;
+      publish();
+    }
+    function adminCurrentPanel() {
+      if (state.phase === "round2Intro") return `<div class="panel-heading"><span>Giới thiệu vòng 2</span></div><p class="admin-question">Ra khơi · Từ khóa bí mật</p><p class="stage-summary">Cả bốn thí sinh cùng nhập đáp án trong 45 giây cho mỗi hàng. Từ khóa có thể được bấm chuông bất kỳ lúc nào.</p><div class="controls"><button class="control-button primary" data-action="round2-start">Bắt đầu vòng 2 →</button></div>`;
+      if (state.phase === "round2") return round2AdminPanel();
+      if (state.phase === "round2Result") return `<div class="panel-heading"><span>Vòng 2 đã kết thúc</span></div><p class="admin-question">${state.round2Winner >= 0 ? `${escapeHTML(playerName(state.round2Winner))} tìm ra ${ROUND2_KEYWORD} và nhận ${state.round2KeywordPoints} điểm.` : "Không có thí sinh nào tìm ra Từ khóa."}</p><p class="stage-summary">Tổng điểm đã được lưu. Bấm chuyển tiếp để chiếu tổng kết điểm cho khán giả và 4 thí sinh.</p><div class="controls"><button class="control-button primary" data-action="round2-show-scoreboard">Chuyển tiếp: Tổng kết điểm →</button></div>`;
+      if (state.phase === "round2Scoreboard") return `<div class="panel-heading"><span>Đang trình chiếu</span></div><p class="admin-question">Bảng tổng kết điểm sau vòng 2</p><p class="stage-summary">Khán giả và bốn thí sinh đang xem tổng điểm.</p><div class="controls"><button class="control-button" data-action="round2-back-result">Quay lại kết quả vòng 2</button></div>`;
+      if (state.phase === "playing") {
+        const current = activeQuestion();
+        return `<div class="panel-heading"><span>Đang diễn ra</span><span>${state.seconds}s</span></div><div class="eyebrow">${escapeHTML(playerName(state.player))} · Câu ${state.question + 1}/10 · ${escapeHTML(current[0])}</div><p class="admin-question">${escapeHTML(current[1])}</p>${state.answerVisible ? `<p class="admin-answer">Đáp án: ${escapeHTML(current[2])}</p>` : ""}<p class="stage-summary">${state.judged ? `${state.judgment === "correct" ? "Đúng · +10 điểm." : "Sai."} Câu tiếp theo sau 4 giây.` : `${state.seconds === 0 ? "Hết giờ. " : ""}Nghe câu trả lời miệng rồi chọn kết quả.`}</p><div class="controls"><button class="control-button" data-action="reveal" ${state.judged ? "disabled" : ""}>${state.answerVisible ? "Ẩn đáp án" : "Xem đáp án"}</button><button class="control-button primary" data-action="correct" ${state.judged ? "disabled" : ""}>Đúng · +10</button><button class="control-button" data-action="incorrect" ${state.judged ? "disabled" : ""}>Sai</button><button class="control-button danger" data-action="end-turn">Dừng lượt</button></div>`;
+      }
+      if (state.phase === "playerResult") return `<div class="panel-heading"><span>Đã xong lượt ${state.player + 1}/4</span></div><p class="admin-question">${escapeHTML(playerName(state.player))}: ${state.scores[state.player]} điểm</p><p class="stage-summary">Kiểm tra điểm số, sau đó chuyển sang thí sinh tiếp theo.</p><div class="controls"><button class="control-button primary" data-action="next-player">${state.player === 3 ? "Bảng điểm chung cuộc" : `Bắt đầu thí sinh ${state.player + 2}`} →</button></div>`;
+      if (state.phase === "final") return `<div class="panel-heading"><span>Vòng 1 đã hoàn tất</span></div><p class="admin-question">Bảng điểm đã được trình chiếu cho khán giả.</p>`;
+      if (state.phase === "intro") return `<div class="panel-heading"><span>Chương trình chưa bắt đầu</span></div><p class="admin-question">Sẵn sàng mở màn?</p><p class="stage-summary">Màn khán giả đang hiển thị tên cuộc thi. Bấm bắt đầu để giới thiệu bốn thí sinh.</p><div class="controls"><button class="control-button primary" data-action="start">Bắt đầu chương trình →</button></div>`;
+      if (state.phase === "contestants") return `<div class="panel-heading"><span>Giới thiệu thí sinh</span></div><p class="admin-question">Bốn gương mặt của 11A1</p><p class="stage-summary">Danh sách thí sinh đang được trình chiếu.</p><div class="controls"><button class="control-button primary" data-action="rules">Chuyển tiếp: Vòng 1 →</button></div>`;
+      if (state.phase === "rules") return `<div class="panel-heading"><span>Giới thiệu luật chơi</span></div><p class="admin-question">Vòng 1: Xuất phát</p><p class="stage-summary">Khi sẵn sàng, bắt đầu câu hỏi đầu tiên của thí sinh thứ nhất. Mỗi câu có 20 giây.</p><div class="controls"><button class="control-button primary" data-action="begin-turn">Bắt đầu thí sinh 1 →</button></div>`;
+      return "";
+    }
+    function adminPage() {
+      return `<div class="app-shell">${masthead("Bàn điều khiển")}
+        <main class="admin-shell"><div class="admin-title"><div><div class="eyebrow">Điều khiển chương trình</div><h1>Đạo diễn trực tiếp</h1></div><span class="stage-summary">${state.phase === "playing" ? `Thí sinh ${state.player + 1} · ${state.seconds} giây` : "Sẵn sàng"}</span></div>
+        <div class="admin-grid"><section class="admin-panel">${adminCurrentPanel()}</section><aside><section class="admin-panel"><div class="panel-heading"><span>Bảng điểm</span><span>Hiện trực tiếp</span></div><div class="admin-score-list">${CONTESTANTS.map((contestant, index) => {
+          const eliminated = (state.phase === "round2" || state.phase === "round2Result") && state.round2Eliminated[index];
+          return `<div class="admin-score-row ${state.phase === "playing" && state.player === index ? "current" : ""} ${eliminated ? "eliminated" : ""} ${isScoreFlashing(index) ? "score-pop" : ""}"><div class="admin-score-identity"><span>${index + 1}. ${escapeHTML(contestant.name)}${eliminated ? " · Dừng vòng 2" : ""}</span><b>${state.scores[index] ?? 0}</b></div><div class="score-adjust-controls"><input id="score-adjust-${index}" type="number" min="0" step="1" value="10" aria-label="Số điểm điều chỉnh cho ${escapeHTML(contestant.name)}"><button type="button" data-action="adjust-score" data-player="${index}" data-direction="1" title="Cộng điểm" aria-label="Cộng điểm cho ${escapeHTML(contestant.name)}">+</button><button type="button" data-action="adjust-score" data-player="${index}" data-direction="-1" title="Trừ điểm" aria-label="Trừ điểm cho ${escapeHTML(contestant.name)}">−</button></div></div>`;
+        }).join("")}</div></section><section class="admin-panel"><div class="panel-heading"><span>Mở các màn hình</span></div><nav class="link-list"><a href="/khan-gia" target="_blank">Màn khán giả ↗</a>${CONTESTANTS.map((contestant, index) => `<a href="/thisinh-${index + 1}" target="_blank">Màn ${escapeHTML(contestant.name)} ↗</a>`).join("")}</nav></section><section class="admin-panel"><div class="panel-heading"><span>Trạng thái</span></div><p class="stage-summary">${state.phase === "playing" ? state.seconds === 0 ? "Hết giờ. Chờ quản trị viên xử lý câu hiện tại." : "Chờ quản trị viên chấm câu trả lời miệng." : "Màn khán giả và thí sinh sẽ cập nhật theo thao tác tại đây."}</p><div class="controls"><button class="control-button danger" data-action="reset">Xóa dữ liệu, chơi lại</button></div></section></aside></div></main></div>`;
+    }
+    function render() {
+      const sceneKey = currentSceneKey();
+      const sameScene = sceneKey === lastSceneKey;
+      const scrollX = window.scrollX || window.pageXOffset || 0;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const preserved = [];
+      const activeElement = document.activeElement;
+      const draftSelectors = [
+        '[data-player-form="row-answer"] input[name="answer"]',
+        '#round2-final-points',
+        ...CONTESTANTS.map((_, index) => `#score-adjust-${index}`)
+      ];
+      draftSelectors.forEach(selector => {
+        const element = document.querySelector(selector);
+        if (!element) return;
+        preserved.push({
+          selector,
+          value: element.value,
+          focused: activeElement === element,
+          selectionStart: element.selectionStart,
+          selectionEnd: element.selectionEnd
+        });
+      });
+      const prevBodyHeight = document.body?.scrollHeight || 0;
+      if (sameScene && prevBodyHeight > 0 && document.body?.style) {
+        document.body.style.minHeight = `${prevBodyHeight}px`;
+      }
+      document.title = isAdmin ? "Bàn điều khiển | Đường Đến Vinh Quang" : "Đường Đến Vinh Quang | 11A1";
+      document.getElementById("app").innerHTML = isAdmin ? adminPage() : audiencePage();
+      if (isAdmin) bindAdmin();
+      if (playerViewIndex >= 0 && ((state.phase === "playing" && playerViewIndex === state.player) || ["round2", "round2Result"].includes(state.phase))) bindPlayer();
+      preserved.forEach(draft => {
+        const element = document.querySelector(draft.selector);
+        if (!element) return;
+        element.value = draft.value;
+        if (draft.focused) {
+          try { element.focus({ preventScroll: true }); } catch (_) { element.focus(); }
+          try {
+            if (typeof draft.selectionStart === "number" && typeof draft.selectionEnd === "number") {
+              element.setSelectionRange(draft.selectionStart, draft.selectionEnd);
+            }
+          } catch (_) {}
+        }
+      });
+      if (sameScene && typeof window.scrollTo === "function") {
+        window.scrollTo(scrollX, scrollY);
+      }
+      if (document.body?.style) document.body.style.minHeight = "";
+      lastSceneKey = sceneKey;
+      lastOpenedRows = [...state.round2OpenRows];
+      updateClock();
+    }
+    function updateClock() {
+      document.querySelectorAll(".timer-value").forEach(element => element.textContent = String(state.seconds).padStart(2, "0"));
+      const duration = state.phase === "round2" && state.round2Mode === "answer" ? ROUND2_ANSWER_SECONDS : state.phase === "round2" && state.round2Mode === "finalHint" ? ROUND2_FINAL_HINT_SECONDS : 20;
+      document.querySelectorAll(".progress-fill").forEach(element => element.style.width = `${Math.max(0, Math.min(100, state.seconds / duration * 100))}%`);
+      document.querySelectorAll(".timer-box").forEach(element => element.classList.toggle("is-urgent", state.seconds <= 10));
+      const adminTimer = document.querySelector(".admin-grid > .admin-panel > .panel-heading span:last-child");
+      if (adminTimer && state.phase === "playing") adminTimer.textContent = `${state.seconds}s`;
+      const adminStatus = document.querySelector(".admin-title .stage-summary");
+      if (adminStatus && state.phase === "playing") adminStatus.textContent = `Thí sinh ${state.player + 1} · ${state.seconds} giây`;
+      const nextQuestionButton = document.querySelector('[data-action="next-question"]');
+      if (nextQuestionButton && state.seconds === 0 && state.question < 9) nextQuestionButton.textContent = "Hoàn tất lượt →";
+    }
+    function bindPlayer() {
+      const skip = document.getElementById("skip-question");
+      if (skip) skip.addEventListener("click", () => {
+        if (!state.timerRunning || state.judged) return;
+        state.judged = true;
+        state.judgment = "skip";
+        state.answerVisible = true;
+        state.timerRunning = false;
+        state.advanceAt = Date.now() + 4000;
+        publish();
+      });
+      document.querySelectorAll("[data-player-action='pick-row']").forEach(button => button.addEventListener("click", () => {
+        if (state.round2Picker === playerViewIndex) chooseRound2Row(Number(button.dataset.row));
+      }));
+      document.querySelectorAll("[data-player-action='buzz-keyword']").forEach(button => button.addEventListener("click", () => {
+        buzzRound2(playerViewIndex);
+      }));
+      document.querySelectorAll("[data-player-form]").forEach(form => form.addEventListener("submit", event => {
+        event.preventDefault();
+        const answer = new FormData(form).get("answer");
+        if (form.dataset.playerForm === "row-answer") submitRound2Answer(playerViewIndex, answer);
+      }));
+    }
+    function bindAdmin() {
+      document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => handleAction(button.dataset.action, button)));
+    }
+    function beginTurn(player) {
+      state.phase = "playing";
+      state.player = player;
+      state.question = 0;
+      state.judged = false;
+      state.judgment = null;
+      state.answerVisible = false;
+      state.advanceAt = 0;
+      state.seconds = 20;
+      state.timerRunning = true;
+      publish();
+    }
+    function handleAction(action, button) {
+      if (action === "go-round2") {
+        resetRound2Data();
+        state.phase = "round2Intro";
+        publish();
+        return;
+      }
+      if (action === "round2-show-scoreboard" && state.phase === "round2Result") {
+        state.phase = "round2Scoreboard";
+        publish();
+        return;
+      }
+      if (action === "round2-back-result" && state.phase === "round2Scoreboard") {
+        state.phase = "round2Result";
+        publish();
+        return;
+      }
+      if (action === "round2-start") { beginRound2(); return; }
+      if (action === "round2-pick-row" && button) { chooseRound2Row(Number(button.dataset.row)); return; }
+      if (action === "round2-lock") { lockRound2Answers(); return; }
+      if (action === "round2-select-correct" && button) { selectRound2Correct(Number(button.dataset.player), button.checked); return; }
+      if (action === "round2-award-selected") { awardSelectedRound2Answers(); return; }
+      if (action === "round2-reveal-piece" && button) { revealRound2Piece(Number(button.dataset.piece)); return; }
+      if (action === "round2-finish") {
+        if (state.round2Mode === "finalBuzz" || window.confirm("Kết thúc vòng 2 và chuyển sang màn kết quả?")) finishRound2();
+        return;
+      }
+      if (action === "round2-keyword-grade" && button) {
+        const finalPoints = Number.parseInt(document.getElementById("round2-final-points")?.value, 10);
+        if (Number.isInteger(finalPoints)) state.round2FinalPoints = Math.max(10, Math.min(20, finalPoints));
+        judgeRound2Keyword(button.dataset.correct === "1");
+        return;
+      }
+      if (action === "round2-keyword-cancel") { cancelRound2Buzz(); return; }
+      if (action === "start") state.phase = "contestants";
+      if (action === "rules") state.phase = "rules";
+      if (action === "begin-turn") { beginTurn(0); return; }
+      if (action === "reveal" && !state.judged) state.answerVisible = !state.answerVisible;
+      if (action === "correct" && state.phase === "playing" && !state.judged) {
+        state.scores[state.player] += 10;
+        state.scoreFlashIndex = state.player;
+        state.scoreFlashIndices = [state.player];
+        state.scoreFlashUntil = Date.now() + 1500;
+        state.judged = true;
+        state.judgment = "correct";
+        state.answerVisible = true;
+        state.advanceAt = Date.now() + 4000;
+      }
+      if (action === "incorrect" && state.phase === "playing" && !state.judged) {
+        state.judged = true;
+        state.judgment = "incorrect";
+        state.answerVisible = true;
+        state.advanceAt = Date.now() + 4000;
+      }
+      if (action === "adjust-score" && button) {
+        const index = Number(button.dataset.player);
+        const direction = Number(button.dataset.direction);
+        const amount = Number.parseInt(document.getElementById(`score-adjust-${index}`)?.value, 10);
+        if (Number.isInteger(index) && index >= 0 && index < state.scores.length && Number.isInteger(amount) && amount >= 0 && (direction === 1 || direction === -1)) {
+          state.scores[index] += direction * amount;
+          if (amount > 0) {
+            state.scoreFlashIndex = index;
+            state.scoreFlashIndices = [index];
+            state.scoreFlashUntil = Date.now() + 1500;
+          }
+        }
+      }
+      if (action === "end-turn" && state.phase === "playing") {
+        state.phase = "playerResult"; state.timerRunning = false;
+      }
+      if (action === "next-player" && state.phase === "playerResult") {
+        if (state.player >= 3) state.phase = "final";
+        else { beginTurn(state.player + 1); return; }
+      }
+      if (action === "reset" && window.confirm("Đặt lại toàn bộ điểm số và tiến trình chương trình?")) {
+        state = createFreshState();
+      }
+      publish();
+    }
+    function advanceQuestion() {
+      if (state.question >= QUESTION_SETS[state.player].length - 1) {
+        state.phase = "playerResult";
+        state.timerRunning = false;
+      } else {
+        state.question += 1;
+        state.judged = false;
+        state.judgment = null;
+        state.answerVisible = false;
+        state.advanceAt = 0;
+        state.seconds = 20;
+        state.timerRunning = true;
+      }
+      publish();
+    }
+    function syncAdvance() {
+      if (advanceTimerId) { clearTimeout(advanceTimerId); advanceTimerId = null; }
+      if (isAdmin && state.phase === "round2" && state.round2Mode === "reveal" && state.advanceAt) {
+        const row = state.round2Row;
+        const advanceAt = state.advanceAt;
+        advanceTimerId = setTimeout(() => {
+          advanceTimerId = null;
+          if (state.phase === "round2" && state.round2Mode === "reveal" && state.round2Row === row && state.advanceAt === advanceAt) advanceRound2Reveal();
+        }, Math.max(0, advanceAt - Date.now()));
+        return;
+      }
+      if (!isAdmin || state.phase !== "playing" || !state.judged || !state.advanceAt) return;
+      const question = state.question;
+      const advanceAt = state.advanceAt;
+      advanceTimerId = setTimeout(() => {
+        advanceTimerId = null;
+        if (state.phase === "playing" && state.question === question && state.judged && state.advanceAt === advanceAt) advanceQuestion();
+      }, Math.max(0, advanceAt - Date.now()));
+    }
+    function syncTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      if (!isAdmin || !state.timerRunning) return;
+      timerId = setInterval(() => {
+        if (!state.timerRunning || state.seconds <= 1) {
+          if (timerId) clearInterval(timerId);
+          timerId = null;
+          if (state.timerRunning) {
+            state.seconds = 0;
+            state.timerRunning = false;
+            if (state.phase === "round2" && state.round2Mode === "answer") {
+              lockRound2Answers();
+              return;
+            }
+            if (state.phase === "round2" && state.round2Mode === "finalHint") state.round2Mode = "finalBuzz";
+            publish();
+          }
+          return;
+        }
+        state.seconds -= 1;
+        persistState();
+        updateClock();
+      }, 1000);
+    }
+    render();
+    syncTimer();
+    syncAdvance();
+  </script>
+</body>
+</html>
