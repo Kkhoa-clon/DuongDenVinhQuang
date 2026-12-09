@@ -134,7 +134,7 @@
     .r2-row-card.just-opened .r2-row-cell { animation: cell-flip .48s cubic-bezier(.22, .8, .28, 1) both; animation-delay: calc(var(--cell-i, 0) * 55ms); }
     @keyframes cell-flip { 0% { transform: rotateX(90deg) scale(.86); opacity: .25; } 60% { transform: rotateX(-12deg) scale(1.06); opacity: 1; } 100% { transform: rotateX(0deg) scale(1); opacity: 1; } }
     .r2-puzzle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border: 2px solid rgba(0,212,255,.8); background: #04153B; box-shadow: 0 0 24px rgba(0,212,255,.16); }
-    .r2-puzzle-piece { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; background-image: url("hinhanhvong2.jpg"); background-size: 200% 200%; background-repeat: no-repeat; }
+    .r2-puzzle-piece { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; background-image: url("assets/hinhanhvong2.jpg"); background-size: 200% 200%; background-repeat: no-repeat; }
     .r2-puzzle-piece:nth-child(1) { background-position: left top; }
     .r2-puzzle-piece:nth-child(2) { background-position: right top; }
     .r2-puzzle-piece:nth-child(3) { background-position: left bottom; }
@@ -176,6 +176,85 @@
     .r2-keyword-slots span { display: grid; place-items: center; width: clamp(28px, 4vw, 46px); aspect-ratio: 1; border-bottom: 3px solid var(--gold); color: var(--gold); font: 800 clamp(18px, 2.8vw, 32px) var(--display); }
     .r2-live-status { margin-top: 12px; color: var(--muted); font-size: 16px; }
     .r2-live-status strong { color: var(--gold); }
+    .round3-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
+    .round3-panel { min-width: 0; padding: clamp(16px, 2.4vw, 26px); border: 1px solid rgba(0,212,255,.35); background: linear-gradient(135deg, rgba(10,36,99,.9), rgba(4,21,59,.94)); }
+    .round3-clues { display: grid; gap: 12px; }
+    .round3-clue { padding: 16px; border-left: 3px solid var(--cyan); background: rgba(4,21,59,.72); animation: enter .3s ease both; }
+    .round3-clue-label { display: block; margin-bottom: 6px; color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .round3-clue p { margin: 0; color: #DCE8F5; }
+    .round3-clue-image { display: block; width: min(100%, 560px); max-height: 300px; margin: 12px auto 0; object-fit: contain; border: 1px solid rgba(0,212,255,.25); background: #F8FAFC; }
+    .round3-triangles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 9px; }
+    .round3-triangle { position: relative; min-height: 122px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; align-items: center; justify-items: center; padding: 8px; border: 1px solid rgba(0,212,255,.35); background: rgba(10,36,99,.45); }
+    .round3-triangle::before { position: absolute; inset: 12px 20px; content: ""; border: 1px solid rgba(0,212,255,.55); clip-path: polygon(50% 0, 0 100%, 100% 100%); background: rgba(0,212,255,.04); }
+    .round3-triangle span { z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #04153B; color: var(--ink); font-weight: 800; }
+    .round3-triangle .top { grid-column: 2; grid-row: 1; }
+    .round3-triangle .left { grid-column: 1; grid-row: 2; }
+    .round3-triangle .right { grid-column: 3; grid-row: 2; }
+    .round3-triangle .middle { position: absolute; top: 43%; left: 50%; transform: translate(-50%, -50%); border: 1px solid var(--gold); color: var(--gold); }
+    .round3-triangle.highlight-operators .top, .round3-triangle.highlight-operators .left { background: var(--gold); color: var(--night); box-shadow: 0 0 15px rgba(255,183,3,.5); }
+    .round3-signal { display: flex; align-items: center; gap: 12px; }
+    .round3-wave { display: flex; align-items: center; justify-content: center; gap: 3px; width: 70px; height: 38px; flex: 0 0 70px; }
+    .round3-wave i { width: 3px; height: 10px; background: var(--gold); animation: signal-wave .7s ease-in-out infinite alternate; }
+    .round3-wave i:nth-child(2n) { height: 22px; animation-delay: .18s; }
+    .round3-wave i:nth-child(3n) { height: 30px; animation-delay: .34s; }
+    @keyframes signal-wave { to { transform: scaleY(.4); opacity: .55; } }
+    .round3-visual { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; }
+    .round3-visual-item { min-height: 82px; display: grid; align-content: center; padding: 12px; border: 1px solid rgba(0,212,255,.3); background: radial-gradient(ellipse at 50% 0, rgba(0,212,255,.16), rgba(4,21,59,.84)); text-align: center; }
+    .round3-visual-item strong { color: var(--gold); font: 800 24px/1.1 var(--display); }
+    .round3-visual-item span { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .round3-timers { display: grid; gap: 10px; }
+    .round3-timer { padding: 15px; border: 1px solid rgba(0,212,255,.32); background: rgba(4,21,59,.8); }
+    .round3-timer-label { display: block; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+    .round3-timer-value { display: block; color: var(--cyan); font: 800 clamp(38px, 5vw, 58px)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+    .round3-timer.is-urgent .round3-timer-value { color: #ff7777; }
+    .round3-timer .progress-track { margin-top: 8px; }
+    .round3-answer-label { display: block; margin-top: 18px; color: var(--gold); font-weight: 800; }
+    .round3-answer-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
+    .round3-answer-form input { min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid rgba(0,212,255,.55); background: #04153B; color: var(--ink); }
+    .round3-answer-form button { min-height: 48px; padding: 10px 16px; border: 1px solid var(--gold); background: var(--gold); color: var(--night); cursor: pointer; font-weight: 800; }
+    .round3-answer-form button:disabled { opacity: .4; cursor: not-allowed; }
+    .round3-entries { display: grid; gap: 8px; margin-top: 14px; }
+    .round3-entry { padding: 12px; border-left: 3px solid rgba(0,212,255,.55); background: rgba(4,21,59,.65); }
+    .round3-entry.correct { border-color: var(--green); }
+    .round3-entry.wrong { border-color: var(--red); }
+    .round3-entry-head { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; }
+    .round3-entry-answer { margin: 5px 0; color: var(--ink); font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+    .round3-grade-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .round3-grade-actions button { min-height: 38px; padding: 6px 12px; border: 1px solid rgba(0,212,255,.4); background: rgba(4,21,59,.8); cursor: pointer; font-size: 13px; font-weight: 800; }
+    .round3-grade-actions button.selected-correct { border-color: var(--green); color: #A6F4C5; }
+    .round3-grade-actions button.selected-wrong { border-color: var(--red); color: #ff9a9a; }
+    .round3-points { color: var(--gold); font: 800 23px var(--display); }
+    .round4-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: start; }
+    .round4-panel { min-width: 0; padding: clamp(16px, 2.4vw, 26px); border: 1px solid rgba(0,212,255,.35); background: linear-gradient(135deg, rgba(10,36,99,.9), rgba(4,21,59,.94)); }
+    .round4-question { margin: 18px 0; color: var(--ink); font-size: clamp(20px, 2.3vw, 30px); font-weight: 750; line-height: 1.45; }
+    .round4-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+    .round4-badge { display: inline-flex; align-items: center; padding: 5px 10px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+    .round4-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+    .round4-choice { min-width: 0; padding: 14px; border: 1px solid rgba(0,212,255,.35); background: rgba(4,21,59,.72); }
+    .round4-choice label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .round4-choice select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid rgba(0,212,255,.5); background: #04153B; color: var(--ink); }
+    .round4-star-choice { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .round4-star-choice label { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; border: 1px solid rgba(255,183,3,.45); background: rgba(4,21,59,.7); }
+    .round4-answer-label { display: block; margin: 14px 0 7px; color: var(--gold); font-weight: 800; }
+    .round4-answer-panel { margin-top: 16px; padding: 14px; border-left: 3px solid var(--gold); background: rgba(4,21,59,.72); }
+    .round4-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .round4-actions button { min-height: 46px; padding: 9px 14px; border: 1px solid rgba(0,212,255,.48); background: rgba(4,21,59,.88); color: var(--ink); cursor: pointer; font-weight: 800; }
+    .round4-actions button.primary { border-color: var(--gold); background: var(--gold); color: var(--night); }
+    .round4-actions button.danger { border-color: var(--red); color: #ffadad; }
+    .round4-actions button:disabled { opacity: .42; cursor: not-allowed; }
+    .round4-score-grid { display: grid; gap: 8px; margin-top: 14px; }
+    .round4-score-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid rgba(0,212,255,.22); background: rgba(4,21,59,.68); }
+    .round4-score-row.is-current { border-color: var(--gold); }
+    .round4-timer { margin: 12px 0; padding: 14px; border: 1px solid rgba(0,212,255,.4); background: rgba(4,21,59,.8); }
+    .round4-timer strong { display: block; color: var(--cyan); font: 800 clamp(38px, 5vw, 58px)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+    .round4-timer.is-urgent strong { color: #ff7777; }
+    .round4-buzz-button { width: 100%; min-height: 78px; border: 2px solid var(--gold); background: linear-gradient(135deg, #ffca3a, #ff9f00); color: var(--night); font: 900 22px var(--display); cursor: pointer; }
+    .round4-result { padding: 14px; border-left: 3px solid var(--gold); background: rgba(4,21,59,.72); }
+    .round4-result p { margin: 5px 0; }
+    @media (max-width: 760px) {
+      .round4-layout { grid-template-columns: 1fr; }
+      .round4-choice-grid { grid-template-columns: 1fr; }
+    }
     .scoreboard { position: fixed; z-index: 5; right: clamp(20px, 5vw, 96px); bottom: clamp(14px, 3.5vh, 38px); left: clamp(20px, 5vw, 96px); padding: 0; background: transparent; border: 0; }
     .scoreboard-head { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
     .scoreboard-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -242,6 +321,8 @@
       .admin-shell { margin: 16px auto; }
       .r2-layout { grid-template-columns: 1fr; }
       .r2-puzzle-grid { max-width: 600px; margin: auto; }
+      .round3-layout { grid-template-columns: 1fr; }
+      .round3-timers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 480px) {
       .app-shell { padding-bottom: 190px; }
@@ -261,6 +342,8 @@
       .r2-control-row button { flex: 1 1 calc(50% - 7px); min-height: 48px; }
       .r2-answer-form { grid-template-columns: minmax(0, 1fr); }
       .r2-answer-form button, .r2-buzz-button { min-height: 48px; }
+      .round3-timers { grid-template-columns: 1fr; }
+      .round3-answer-form { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
@@ -335,6 +418,67 @@
     const ROUND2_FINAL_HINT_SECONDS = 15;
     const ROUND2_KEYWORD = "TRƯỜNG SA";
     const ROUND2_FINAL_HINT = "Quần đảo biển đảo quan trọng ở phía Nam Biển Đông của nước ta, trùng tên với từ khóa vòng này.";
+    const ROUND3_QUESTIONS = [
+      { title: "Tư duy logic & quan sát trực quan · Tìm quy luật số", answer: "17" },
+      { title: "Âm thanh & hình ảnh · Nhạc cụ truyền thống", answer: "Đàn bầu (Độc huyền cầm)" },
+      { title: "Âm thanh & đồ họa · Thế giới tự nhiên", answer: "Cá voi xanh" },
+      { title: "Tổng hợp âm thanh & hình ảnh · Địa danh Việt Nam", answer: "Đà Lạt" }
+    ];
+    const ROUND3_QUESTION_SECONDS = 120;
+    const ROUND3_POINTS = [40, 30, 20, 10];
+    const ROUND4_BANK = {
+      10: [
+        { topic: "Văn học", question: "Trong truyện ngắn Lão Hạc của nhà văn Nam Cao, con chó mà Lão Hạc vô cùng yêu quý và coi như con được gọi tên là gì?", answer: "Cậu Vàng" },
+        { topic: "Địa lý", question: "Tỉnh nào của Việt Nam nằm ở điểm cực Nam trên đất liền của Tổ quốc?", answer: "Cà Mau" },
+        { topic: "Vật lý", question: "Đơn vị đo cường độ dòng điện trong hệ SI được đặt theo tên nhà bác học nào?", answer: "Ampe (André-Marie Ampère)" },
+        { topic: "Lịch sử", question: "Vị vua nào đã đặt quốc hiệu nước ta là Đại Cồ Việt vào năm 968?", answer: "Đinh Tiên Hoàng (Đinh Bộ Lĩnh)" },
+        { topic: "Sinh học", question: "Bào quan nào trong tế bào nhân thực được ví như “nhà máy năng lượng” vì tạo ra phần lớn ATP?", answer: "Ti thể" },
+        { topic: "Toán học", question: "Một hình lập phương có diện tích toàn phần 54 cm². Cạnh hình lập phương dài bao nhiêu xăng-ti-mét?", answer: "3 cm" },
+        { topic: "Hóa học", question: "Khí nào chiếm khoảng 78% thể tích không khí khô ở tầng đối lưu?", answer: "Nitơ (N₂)" },
+        { topic: "Thể thao", question: "Quốc gia nào là quê hương của môn võ Taekwondo?", answer: "Hàn Quốc" },
+        { topic: "Địa lý", question: "Thủ đô của Nhật Bản là thành phố nào?", answer: "Tokyo" },
+        { topic: "Hóa học", question: "Nguyên tố hóa học có ký hiệu Fe là nguyên tố nào?", answer: "Sắt" },
+        { topic: "Kiến thức chung", question: "Một tuần có bao nhiêu ngày?", answer: "7 ngày" },
+        { topic: "Sinh học", question: "Cơ quan nào bơm máu đi khắp cơ thể người?", answer: "Tim" }
+      ],
+      20: [
+        { topic: "Lịch sử", question: "Chiến thắng lừng lẫy nào của quân dân nhà Trần diễn ra vào tháng 4 năm 1288, gắn liền với trận địa cọc gỗ của Hưng Đạo Đại Vương Trần Quốc Tuấn?", answer: "Chiến thắng Bạch Đằng năm 1288" },
+        { topic: "Văn học", question: "Hai câu thơ “Thân em vừa trắng lại vừa tròn / Bảy nổi ba chìm với nước non” nằm trong bài thơ nào của Hồ Xuân Hương?", answer: "Bánh trôi nước" },
+        { topic: "Địa lý", question: "Dãy núi nào được xem là ranh giới tự nhiên chia cắt hai châu lục Á và Âu?", answer: "Dãy Ural (U-ran)" },
+        { topic: "Toán học", question: "Tìm số tiếp theo trong dãy: 2, 6, 12, 20, 30, …", answer: "42" },
+        { topic: "Hóa học", question: "Thành phần hóa học chính của đá vôi, vỏ trứng và vỏ ốc là hợp chất nào?", answer: "Canxi cacbonat (CaCO₃)" },
+        { topic: "Vật lý", question: "Hiện tượng chùm sáng trắng bị tách thành dải màu từ đỏ đến tím khi qua lăng kính gọi là gì?", answer: "Hiện tượng tán sắc ánh sáng" },
+        { topic: "Tiếng Anh", question: "Từ tiếng Anh nào vừa có nghĩa là “mùa thu”, vừa có nghĩa là “rơi, ngã”?", answer: "Fall" },
+        { topic: "Âm nhạc", question: "Ai là tác giả ca khúc Tiến quân ca, Quốc ca Việt Nam?", answer: "Nhạc sĩ Văn Cao" },
+        { topic: "Toán học", question: "Giải phương trình 3x + 5 = 20. Giá trị của x là bao nhiêu?", answer: "5" },
+        { topic: "Thiên văn", question: "Hành tinh nào lớn nhất trong Hệ Mặt Trời?", answer: "Sao Mộc" },
+        { topic: "Vật lý", question: "Ở áp suất khí quyển tiêu chuẩn, nước sôi ở bao nhiêu độ C?", answer: "100°C" },
+        { topic: "Toán học", question: "Tổng ba góc trong một tam giác phẳng bằng bao nhiêu độ?", answer: "180°" }
+      ],
+      30: [
+        { topic: "Lịch sử", question: "Cuộc khởi nghĩa nào diễn ra từ năm 1418 đến 1427, mở đầu bằng Hội thề Lũng Nhai và kết thúc thắng lợi sau Hội thề Đông Quan?", answer: "Khởi nghĩa Lam Sơn" },
+        { topic: "Toán học", question: "Một bể cạn có hai vòi. Vòi thứ nhất chảy một mình đầy bể trong 3 giờ, vòi thứ hai trong 6 giờ. Mở cả hai vòi cùng lúc thì sau bao lâu bể đầy?", answer: "2 giờ" },
+        { topic: "Địa lý", question: "Con sông nào dài nhất châu Á, đứng thứ ba thế giới, bắt nguồn từ cao nguyên Thanh Tạng và đổ ra biển Hoa Đông?", answer: "Sông Trường Giang (sông Dương Tử)" },
+        { topic: "Văn học", question: "Trong tiểu thuyết Số đỏ của Vũ Trọng Phụng, nhân vật từ kẻ nhặt bóng quần vợt vươn lên thành “nhà cải cách xã hội” là ai?", answer: "Xuân Tóc Đỏ" },
+        { topic: "Sinh học", question: "Trong hệ nhóm máu ABO, nhóm máu nào được xem là nhóm máu chuyên cho hồng cầu?", answer: "Nhóm máu O" },
+        { topic: "Thiên văn", question: "Hành tinh nào tự quay quanh trục theo chiều từ Đông sang Tây và có nhiệt độ bề mặt nóng nhất Hệ Mặt Trời?", answer: "Sao Kim (Kim Tinh)" },
+        { topic: "Hóa học", question: "Kim loại nào có nhiệt độ nóng chảy cao nhất, khoảng 3.422°C, thường được dùng làm dây tóc bóng đèn sợi đốt?", answer: "Vonfram (W)" },
+        { topic: "Văn hóa", question: "Công trình đá cẩm thạch trắng ở Ấn Độ do Shah Jahan xây để tưởng nhớ Mumtaz Mahal có tên là gì?", answer: "Taj Mahal" },
+        { topic: "Toán học", question: "Tam giác vuông có hai cạnh góc vuông dài 6 cm và 8 cm. Cạnh huyền dài bao nhiêu?", answer: "10 cm" },
+        { topic: "Hóa học", question: "Ở 0°C và áp suất 1 atm, một mol khí lý tưởng chiếm thể tích xấp xỉ bao nhiêu?", answer: "22,4 lít" },
+        { topic: "Toán học", question: "Giải hệ x + y = 10 và x − y = 4. Cặp giá trị (x, y) là gì?", answer: "(7, 3)" },
+        { topic: "Lịch sử", question: "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày nào?", answer: "27 tháng 1 năm 1973" }
+      ]
+    };
+    const ROUND4_TIE_QUESTIONS = [
+      { topic: "Hiểu biết chung", question: "Trên lá Quốc kỳ Việt Nam, ngôi sao vàng ở chính giữa có bao nhiêu cánh?", answer: "5 cánh" },
+      { topic: "Địa lý", question: "Eo biển nào nằm giữa bán đảo Mã Lai và đảo Sumatra, nối Ấn Độ Dương với Thái Bình Dương?", answer: "Eo biển Malacca" },
+      { topic: "Toán học", question: "Số nguyên tố chẵn duy nhất trong tập hợp số tự nhiên là số nào?", answer: "Số 2" }
+    ];
+    const ROUND4_TIERS = [10, 20, 30];
+    const ROUND4_TURN_LENGTH = 3;
+    const ROUND4_STEAL_SECONDS = 5;
+    const ROUND4_TIE_SECONDS = 7;
     const STORE_KEY = "ddvg11a1-state-v1";
     const DEFAULT_STATE = {
       phase: "intro", player: 0, question: 0, scores: [0, 0, 0, 0], scoreFlashIndex: -1, scoreFlashIndices: [], scoreFlashUntil: 0,
@@ -346,6 +490,20 @@
       round2Eliminated: [false, false, false, false], round2BuzzedBy: -1, round2BuzzAnswer: "",
       round2Winner: -1, round2KeywordPoints: 0, round2FinalPoints: 20,
       round2ResumeMode: "", round2ResumeTimer: false, round2ResumeDelay: 0,
+      round3Question: 0, round3Mode: "intro", round3StartedAt: 0, round3DeadlineAt: 0,
+      round3ElapsedMs: 0, round3Seconds: 0, round3ClueStage: 0,
+      round3Submissions: [null, null, null, null], round3Judgments: [null, null, null, null],
+      round3Points: [0, 0, 0, 0], round3Results: [null, null, null, null],
+      round4Mode: "intro", round4TurnOrder: [], round4TurnIndex: 0,
+      round4Selections: [null, null, null, null], round4QuestionIndex: 0,
+      round4CurrentQuestion: null, round4UsedQuestions: { 10: [], 20: [], 30: [] },
+      round4Seconds: 0, round4DeadlineAt: 0, round4BuzzDeadlineAt: 0,
+      round4BuzzWinner: -1, round4MainPenalized: false, round4QuestionResult: null,
+      round4Results: [], round4StarUsed: [false, false, false, false],
+      round4TiePosition: 0, round4TieCandidates: [], round4TieEligible: [],
+      round4TieQuestionsUsed: 0, round4TieCurrentQuestion: null,
+      round4TieDeadlineAt: 0, round4TieBuzzWinner: -1, round4Placements: [],
+      round4UnresolvedTies: [], round4Error: "",
       seconds: 20, timerRunning: false
     };
     function viewFromPath() {
@@ -380,6 +538,7 @@
         if (!saved) return createFreshState();
         const restored = { ...createFreshState(), ...JSON.parse(saved) };
         if (restored.phase === "playing" && restored.seconds > 20) restored.seconds = 20;
+        if (restored.phase === "round3" && !restored.round3StartedAt) restored.phase = "round3Intro";
         return restored;
       } catch (_) { return createFreshState(); }
     }
@@ -395,7 +554,7 @@
     }
     function acceptState(next) {
       if (!next || !Array.isArray(next.scores)) return;
-      const renderKeys = ["phase", "player", "question", "scores", "scoreFlashIndex", "scoreFlashIndices", "scoreFlashUntil", "judged", "judgment", "answerVisible", "advanceAt", "timerRunning", "round2Mode", "round2Picker", "round2Row", "round2AnswerVisible", "round2OpenRows", "round2PlayedRows", "round2RevealedPieces", "round2Responses", "round2Submitted", "round2Judged", "round2Correct", "round2SelectedCorrect", "round2Eliminated", "round2BuzzedBy", "round2BuzzAnswer", "round2Winner", "round2KeywordPoints", "round2FinalPoints"];
+      const renderKeys = ["phase", "player", "question", "scores", "scoreFlashIndex", "scoreFlashIndices", "scoreFlashUntil", "judged", "judgment", "answerVisible", "advanceAt", "timerRunning", "round2Mode", "round2Picker", "round2Row", "round2AnswerVisible", "round2OpenRows", "round2PlayedRows", "round2RevealedPieces", "round2Responses", "round2Submitted", "round2Judged", "round2Correct", "round2SelectedCorrect", "round2Eliminated", "round2BuzzedBy", "round2BuzzAnswer", "round2Winner", "round2KeywordPoints", "round2FinalPoints", "round3Question", "round3Mode", "round3ClueStage", "round3Submissions", "round3Judgments", "round3Points", "round3Results", "round4Mode", "round4TurnOrder", "round4TurnIndex", "round4Selections", "round4QuestionIndex", "round4CurrentQuestion", "round4UsedQuestions", "round4Seconds", "round4DeadlineAt", "round4BuzzDeadlineAt", "round4BuzzWinner", "round4MainPenalized", "round4QuestionResult", "round4Results", "round4StarUsed", "round4TiePosition", "round4TieCandidates", "round4TieEligible", "round4TieQuestionsUsed", "round4TieCurrentQuestion", "round4TieDeadlineAt", "round4TieBuzzWinner", "round4Placements", "round4UnresolvedTies", "round4Error"];
       const needsRender = renderKeys.some(key => JSON.stringify(state[key]) !== JSON.stringify(next[key]));
       state = { ...createFreshState(), ...next };
       if (needsRender) render();
@@ -421,19 +580,21 @@
     }
     function scoreboard() {
       const inRound2 = state.phase === "round2" || state.phase === "round2Result";
+      const roundLabel = state.phase.startsWith("round2") ? "Vòng 2 · Ra khơi" : state.phase.startsWith("round3") ? "Vòng 3 · Vượt sóng" : state.phase === "round4" ? "Vòng 4" : "Vòng 1 · Xuất phát";
       return `<aside class="scoreboard" aria-label="Điểm số thí sinh">
-        <div class="scoreboard-head"><span>Bảng điểm</span><span>${state.phase.startsWith("round2") ? "Vòng 2 · Ra khơi" : "Vòng 1 · Xuất phát"}</span></div>
+        <div class="scoreboard-head"><span>Bảng điểm</span><span>${roundLabel}</span></div>
         <div class="scoreboard-list">${CONTESTANTS.map((contestant, index) => {
           const eliminated = inRound2 && state.round2Eliminated[index];
-          const active = (state.phase === "playing" && state.player === index) || (state.phase === "round2" && state.round2BuzzedBy === index);
+          const active = (state.phase === "playing" && state.player === index) || (state.phase === "round2" && state.round2BuzzedBy === index) || (state.phase === "round4" && (round4ActivePlayer() === index || state.round4BuzzWinner === index || state.round4TieBuzzWinner === index));
           return `<div class="score-item ${active ? "active" : ""} ${eliminated ? "eliminated" : ""} ${isScoreFlashing(index) ? "score-pop" : ""}"><span class="score-item-name">${escapeHTML(contestant.name)}</span>${eliminated ? `<span class="score-item-status">Dừng vòng 2</span>` : ""}<b class="score-item-points">${state.scores[index] ?? 0}</b></div>`;
         }).join("")}</div>
       </aside>`;
     }
     function masthead(label) {
-      return `<header class="masthead"><div class="brand"><i class="brand-mark"></i><span>Đường Đến Vinh Quang</span></div><div class="brand"><span class="view-tag">${label}</span>${isAdmin ? `<a class="masthead-link" href="/admin" target="_blank">Admin ↗</a>` : ""}${isAdmin && !state.phase.startsWith("round2") ? `<button class="masthead-action" type="button" data-action="go-round2">Chuyển thẳng đến vòng 2 ↗</button>` : ""}</div></header>`;
+      return `<header class="masthead"><div class="brand"><i class="brand-mark"></i><span>Đường Đến Vinh Quang</span></div><div class="brand"><span class="view-tag">${label}</span>${isAdmin ? `<a class="masthead-link" href="/admin" target="_blank">Admin ↗</a>` : ""}${isAdmin && !state.phase.startsWith("round2") && !["round3Complete", "round4"].includes(state.phase) ? `<button class="masthead-action" type="button" data-action="go-round2">Chuyển thẳng đến vòng 2 ↗</button>` : ""}${isAdmin && !["round3", "round3Complete"].includes(state.phase) ? `<button class="masthead-action" type="button" data-action="go-round3">Chuyển thẳng đến vòng 3 ↗</button>` : ""}${isAdmin && state.phase === "round3Complete" ? `<button class="masthead-action" type="button" data-action="go-round4">Chuyển thẳng đến vòng 4 ↗</button>` : ""}</div></header>`;
     }
     function currentSceneKey() {
+      if (state.phase === "round4") return `${state.phase}|${state.round4Mode}|${state.round4TurnIndex}|${state.round4QuestionIndex}|${state.round4TieQuestionsUsed}`;
       return state.phase === "playing" ? `${state.phase}|${state.player}|${state.question}` : state.phase;
     }
     function sceneClass(extra = "") {
@@ -556,6 +717,174 @@
       const ranked = CONTESTANTS.map((contestant, index) => ({ contestant, score: state.scores[index] ?? 0, index })).sort((left, right) => right.score - left.score);
       return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 2 · Ra khơi</div><h2 class="section-heading">Tổng điểm <em>sau vòng 2</em></h2><div class="contestant-grid">${ranked.map((entry, rank) => `<article class="contestant-tile ${playerViewIndex === entry.index ? "is-self" : ""}" data-number="0${rank + 1}"><div class="eyebrow">${rank === 0 ? "Dẫn đầu" : `Vị trí ${rank + 1}`}${playerViewIndex === entry.index ? " · Bạn" : ""}</div><div><h3>${escapeHTML(entry.contestant.name)}</h3><p class="tile-score">${entry.score} điểm</p></div></article>`).join("")}</div>${state.round2Winner >= 0 ? `<p class="answer-reveal"><small>Từ khóa · +${state.round2KeywordPoints} điểm</small>${escapeHTML(playerName(state.round2Winner))} đã tìm ra ${ROUND2_KEYWORD}</p>` : ""}</section>`;
     }
+    function round3IntroScene() {
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 3</div><h2 class="section-heading"><em>Vượt sóng</em></h2><div class="round3-layout"><section class="round3-panel"><p class="rule-copy">Bốn câu hỏi suy luận chung cho cả bốn thí sinh. Dữ kiện lần lượt xuất hiện để thử khả năng quan sát và tư duy tốc độ.</p><div class="rule-stats"><div class="rule-stat"><b>02:00</b><span>thời lượng tối đa mỗi câu</span></div><div class="rule-stat"><b>00:30</b><span>thời gian gửi đáp án</span></div><div class="rule-stat"><b>40 → 10</b><span>điểm theo thứ tự trả lời đúng</span></div><div class="rule-stat"><b>4</b><span>câu hỏi chung</span></div></div><p class="stage-summary">Admin xác nhận đáp án đúng. Mỗi đáp án đúng được xếp hạng theo thời gian gửi đến 1/100 giây.</p></section><section class="round3-panel"><div class="panel-heading"><span>Mốc mở dữ kiện</span></div><div class="round3-clues"><div class="round3-clue"><span class="round3-clue-label">00 giây</span><p>Dữ kiện đầu tiên</p></div><div class="round3-clue"><span class="round3-clue-label">08 giây</span><p>Gợi ý tiếp theo</p></div><div class="round3-clue"><span class="round3-clue-label">16 giây</span><p>Mở thêm dữ kiện</p></div><div class="round3-clue"><span class="round3-clue-label">24 giây</span><p>Gợi ý cuối</p></div></div></section></div></section>`;
+    }
+    function round3Triangle(top, left, right, middle, highlight = false) {
+      return `<div class="round3-triangle ${highlight ? "highlight-operators" : ""}" aria-label="Đỉnh trên ${top}, trái ${left}, phải ${right}, giữa ${middle}"><span class="top">${top}</span><span class="left">${left}</span><span class="right">${right}</span><span class="middle">${middle}</span></div>`;
+    }
+    function round3QuestionClues(questionIndex) {
+      if (questionIndex === 0) return [
+        `<div class="round3-triangles">${round3Triangle(4, 2, 3, 11)}${round3Triangle(5, 3, 4, 19)}${round3Triangle(6, 2, 5, "?")}</div>`,
+        `<p>Thêm tam giác kiểm chứng: đỉnh trên 3, trái 7, phải 2 → giữa 23.</p>${round3Triangle(3, 7, 2, 23)}`,
+        `<p>Hai đỉnh trên và trái của các tam giác được làm nổi bật: hãy thử kết hợp chúng trước.</p><div class="round3-triangles">${round3Triangle(4, 2, 3, 11, true)}${round3Triangle(5, 3, 4, 19, true)}${round3Triangle(6, 2, 5, "?", true)}${round3Triangle(3, 7, 2, 23, true)}</div>`,
+        `<p>Gợi ý: <strong>(Trên × Trái) + Phải = Giữa</strong></p>`
+      ];
+      if (questionIndex === 1) return [
+        `<div class="round3-signal"><div class="round3-wave" aria-hidden="true">${"<i></i>".repeat(9)}</div><p>Độc tấu nhạc cụ với âm sắc ngân nga, luyến láy trầm bổng.</p></div>`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>Quả bầu</strong><span>Bầu khô gắn trên cần đàn cong</span></div></div>`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>1 dây</strong><span>Thân gỗ khảm trai, một dây căng dọc thân đàn</span></div></div>`,
+        `<p>Toàn cảnh nhạc cụ hoàn chỉnh trên nền trắng.</p><img class="round3-clue-image" src="assets/dan-bau-mot-day.jpg" alt="Nhạc cụ truyền thống có một dây, thân dài và cần cong">`
+      ];
+      if (questionIndex === 2) return [
+        `<div class="round3-signal"><div class="round3-wave" aria-hidden="true">${"<i></i>".repeat(9)}</div><p>Tiếng gọi bầy trầm, ngân dài dưới đáy đại dương.</p></div>`,
+        `<p>Sinh vật dài 30–33 mét, tương đương ba xe buýt nối đuôi nhau.</p><img class="round3-clue-image" src="assets/VNE-Whale-7624-1709464878.webp" alt="Minh họa sinh vật dài khoảng 33 mét với mốc 20 mét, 1 mét và người thợ lặn">`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>Lớn nhất</strong><span>Động vật lớn nhất từng tồn tại trên Trái Đất</span></div><div class="round3-visual-item"><strong>Trái tim</strong><span>Nặng xấp xỉ một chiếc ô tô con</span></div></div>`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>Đại dương</strong><span>Phun cột nước qua lỗ thở, bơi dưới làn nước xanh</span></div></div>`
+      ];
+      return [
+        `<div class="round3-signal"><div class="round3-wave" aria-hidden="true">${"<i></i>".repeat(9)}</div><p>Gió qua rừng thông và tiếng chuông nhà thờ ngân trong không gian tĩnh mịch.</p></div>`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>Hoa dã quỳ</strong><span>Vàng rực bên sườn đồi</span></div><div class="round3-visual-item"><strong>Dâu tây</strong><span>Đặc sản vùng cao</span></div></div>`,
+        `<div class="round3-visual"><div class="round3-visual-item"><strong>Âm nhạc</strong><span>“Ai lên xứ hoa đào” / “Thành phố buồn”</span></div></div>`,
+        `<p>Toàn cảnh quảng trường với biểu tượng hoa dã quỳ vàng và nụ atisô xanh.</p><img class="round3-clue-image" src="assets/images.jpeg" alt="Quảng trường với công trình biểu tượng màu vàng và xanh">`
+      ];
+    }
+    function round3ClueList(questionIndex, clueCount) {
+      const clues = round3QuestionClues(questionIndex);
+      return `<div class="round3-clues">${clues.slice(0, clueCount).map((clue, index) => `<article class="round3-clue"><span class="round3-clue-label">${String(index * 8).padStart(2, "0")}–${index === clues.length - 1 ? "30" : String(index * 8 + 7).padStart(2, "0")} giây</span>${clue}</article>`).join("")}</div>`;
+    }
+    function round3TimerMarkup() {
+      const questionSeconds = Math.max(0, state.round3Seconds || 0);
+      const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      return `<div class="round3-timers"><div class="round3-timer ${questionSeconds <= 10 ? "is-urgent" : ""}" data-round3-timer="question"><span class="round3-timer-label">Thời gian suy luận & gửi đáp án</span><strong class="round3-timer-value" data-round3-clock="question">${formatTime(questionSeconds)}</strong><div class="progress-track"><div class="progress-fill" data-round3-progress="question" style="width:${Math.max(0, Math.min(100, questionSeconds / ROUND3_QUESTION_SECONDS * 100))}%"></div></div></div></div>`;
+    }
+    function round3Scene(interactive) {
+      const questionIndex = state.round3Question;
+      const question = ROUND3_QUESTIONS[questionIndex];
+      const clues = round3QuestionClues(questionIndex);
+      const elapsedSeconds = Math.floor((state.round3ElapsedMs || 0) / 1000);
+      const clueCount = state.round3Mode === "answer" ? Math.min(clues.length, (state.round3ClueStage || 0) + 1) : clues.length;
+      const submitted = playerViewIndex >= 0 ? state.round3Submissions[playerViewIndex] : null;
+      const answerForm = interactive && state.round3Mode === "answer" && !submitted
+        ? `<label class="round3-answer-label" for="round3-answer">Đáp án của bạn</label><form class="round3-answer-form" data-player-form="round3-answer"><input id="round3-answer" name="answer" maxlength="160" autocomplete="off" required placeholder="Nhập đáp án của bạn" aria-label="Đáp án Vòng 3"><button type="submit">Gửi đáp án</button></form>`
+        : interactive && submitted
+          ? `<p class="r2-live-status"><strong>Đã ghi nhận đáp án lúc ${((submitted.submittedAtMs || 0) / 1000).toFixed(2)} giây.</strong></p>`
+          : interactive && state.round3Mode !== "answer"
+            ? `<p class="r2-live-status">Đã hết thời gian gửi đáp án cho câu này.</p>`
+            : "";
+      const status = state.round3Mode === "answer"
+        ? `<p class="r2-live-status">Dữ kiện tự mở theo các mốc riêng. Thí sinh có trọn 2 phút để suy luận và gửi một đáp án.</p>`
+        : state.round3Mode === "judging"
+          ? `<p class="r2-live-status">Đã khóa đáp án. Admin đang xác nhận kết quả.</p>`
+          : "";
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 3 · Vượt sóng · Câu ${questionIndex + 1}/4</div><h2 class="section-heading">${escapeHTML(question.title)}</h2><div class="round3-layout"><section class="round3-panel"><div class="panel-heading"><span>Dữ kiện đã mở</span><span>${state.round3Mode === "answer" ? `<span data-round3-elapsed>${elapsedSeconds}</span> giây` : "Đang chấm"}</span></div>${round3ClueList(questionIndex, clueCount)}${answerForm}${status}</section><aside class="round3-panel">${round3TimerMarkup()}<div class="round-status">Câu hỏi chung cho <strong>4 thí sinh</strong>.<br>Điểm đúng: <strong>40 · 30 · 20 · 10</strong></div></aside></div></section>`;
+    }
+    function round3ResultScene() {
+      const result = state.round3Results[state.round3Question];
+      const entries = CONTESTANTS.map((contestant, index) => ({
+        contestant,
+        submission: result?.submissions?.[index] || null,
+        correct: result?.judgments?.[index] === true,
+        points: result?.points?.[index] || 0,
+        index
+      })).sort((left, right) => left.points > 0 && right.points > 0
+        ? (left.submission?.submittedAtMs || 0) - (right.submission?.submittedAtMs || 0)
+        : right.points - left.points || left.index - right.index);
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 3 · Câu ${state.round3Question + 1}/4 · Kết quả</div><h2 class="section-heading">${escapeHTML(ROUND3_QUESTIONS[state.round3Question].title)}</h2><p class="answer-reveal"><small>Đáp án chuẩn</small>${escapeHTML(ROUND3_QUESTIONS[state.round3Question].answer)}</p><div class="round3-entries">${entries.map((entry, rank) => `<article class="round3-entry ${entry.correct ? "correct" : entry.submission ? "wrong" : ""}"><div class="round3-entry-head"><strong>${escapeHTML(entry.contestant.name)}</strong><span>${entry.submission ? `${((entry.submission.submittedAtMs || 0) / 1000).toFixed(2)} giây` : "Không gửi đáp án"}</span></div><p class="round3-entry-answer">${escapeHTML(entry.submission?.answer || "—")}</p><div class="round3-entry-head"><span>${entry.correct ? `Đúng · Hạng ${rank + 1}` : entry.submission ? "Sai" : "Hết giờ"}</span><strong class="round3-points">+${entry.points} điểm</strong></div></article>`).join("")}</div></section>`;
+    }
+    function round4ActivePlayer() {
+      return state.round4TurnOrder[state.round4TurnIndex] ?? -1;
+    }
+    function round4QuestionSeconds(points) {
+      return points === 10 ? 10 : points === 20 ? 15 : 20;
+    }
+    function round4TimerMarkup(label, seconds, maxSeconds) {
+      return `<div class="round4-timer ${seconds <= 5 ? "is-urgent" : ""}" data-round4-timer><span class="round3-timer-label">${label}</span><strong data-round4-clock>${String(seconds).padStart(2, "0")}</strong><div class="progress-track"><div class="progress-fill" data-round4-progress="${maxSeconds}" style="width:${Math.max(0, Math.min(100, seconds / maxSeconds * 100))}%"></div></div></div>`;
+    }
+    function round4Leaderboard() {
+      const ranked = CONTESTANTS.map((contestant, index) => ({
+        contestant,
+        index,
+        score: state.scores[index] || 0,
+        placement: state.round4Placements.find(entry => entry.player === index)?.position,
+        unresolved: state.round4UnresolvedTies.find(entry => entry.players.includes(index))
+      })).sort((left, right) => (left.placement || left.unresolved?.position || 99) - (right.placement || right.unresolved?.position || 99)
+        || right.score - left.score
+        || left.index - right.index);
+      return `<div class="round4-score-grid">${ranked.map((entry, index) => `<div class="round4-score-row ${state.round4Mode !== "complete" && entry.index === round4ActivePlayer() ? "is-current" : ""}"><span>${entry.placement ? `${entry.placement}.` : entry.unresolved ? `Hòa vị trí ${entry.unresolved.position}` : `${index + 1}.`} ${escapeHTML(entry.contestant.name)}</span><strong>${entry.score} điểm</strong></div>`).join("")}</div>`;
+    }
+    function round4QuestionMarkup(question, points, star = false) {
+      if (!question) return "";
+      const pointsLabel = points > 0 ? ` · ${points} điểm` : "";
+      return `<div class="round4-meta"><span>${escapeHTML(question.topic || "Câu hỏi")}${pointsLabel}</span>${star ? `<span class="round4-badge">Ngôi sao hy vọng · x2</span>` : ""}</div><p class="round4-question">${escapeHTML(question.question)}</p>`;
+    }
+    function round4SelectionForm() {
+      return `<form class="round4-panel" data-player-form="round4-selection"><div class="panel-heading"><span>Chọn gói câu hỏi</span><span>3 câu</span></div><p class="stage-summary">Chọn mức điểm riêng cho từng câu. Có thể chọn lặp một mức điểm.</p><div class="round4-choice-grid">${[0, 1, 2].map(slot => `<div class="round4-choice"><label for="round4-tier-${slot}">Câu ${slot + 1}</label><select id="round4-tier-${slot}" name="tier-${slot}">${ROUND4_TIERS.map(points => `<option value="${points}" ${slot === 0 && points === 10 || slot === 1 && points === 20 || slot === 2 && points === 30 ? "selected" : ""}>${points} điểm · ${round4QuestionSeconds(points)} giây</option>`).join("")}</select></div>`).join("")}</div><label class="round4-answer-label" for="round4-star-slot">Ngôi sao hy vọng (chọn trước khi đọc câu)</label><select id="round4-star-slot" name="starSlot" ${state.round4StarUsed[round4ActivePlayer()] ? "disabled" : ""}><option value="-1">Không đặt Ngôi sao</option>${[0, 1, 2].map(slot => `<option value="${slot}">Đặt cho Câu ${slot + 1}</option>`).join("")}</select><div class="round4-actions"><button class="primary" type="submit">Chốt lựa chọn</button></div></form>`;
+    }
+    function round4Scene(interactive) {
+      const mode = state.round4Mode;
+      const playerIndex = round4ActivePlayer();
+      const activeName = playerIndex >= 0 ? playerName(playerIndex) : "Thí sinh";
+      const isActive = interactive && playerViewIndex === playerIndex;
+      const currentQuestion = state.round4CurrentQuestion;
+      let content = "";
+      if (mode === "intro") {
+        content = `<div class="eyebrow">Vòng 4 · Chung kết</div><h1 class="show-title">Vinh <span>quang</span></h1><p class="edition">Mỗi thí sinh chọn 3 mức điểm, dùng Ngôi sao hy vọng và có thể cướp điểm bằng chuông.</p><div class="round4-layout"><article class="round4-panel"><p class="stage-summary">10 điểm · 10 giây &nbsp;·&nbsp; 20 điểm · 15 giây &nbsp;·&nbsp; 30 điểm · 20 giây</p><p class="stage-summary">Trả lời sai câu thường không bị trừ điểm. Ngôi sao đúng được x2; sai bị trừ điểm gốc. Cướp đúng lấy điểm gốc và trừ điểm gốc người đang thi; cướp sai bị trừ một nửa.</p></article><aside class="round4-panel"><div class="panel-heading"><span>Thứ tự thi</span><span>Theo điểm sau Vòng 3</span></div>${round4Leaderboard()}</aside></div>`;
+      } else if (mode === "select") {
+        const form = isActive ? round4SelectionForm() : `<article class="round4-panel"><p class="stage-summary">${interactive ? `${escapeHTML(activeName)} đang chọn gói câu hỏi.` : `Đang chờ ${escapeHTML(activeName)} chọn gói câu hỏi trên trang thí sinh.`}</p></article>`;
+        content = `<div class="eyebrow">Vòng 4 · Chọn chiến thuật</div><h2 class="section-heading">${escapeHTML(activeName)} <em>đang chọn</em></h2><div class="round4-layout"><div>${form}</div><aside class="round4-panel"><div class="panel-heading"><span>Bảng điểm</span><span>Lượt ${state.round4TurnIndex + 1}/4</span></div>${round4Leaderboard()}</aside></div>`;
+      } else if (mode === "questionReady") {
+        const selection = state.round4Selections[playerIndex];
+        content = `<div class="eyebrow">Vòng 4 · ${escapeHTML(activeName)} · Câu ${state.round4QuestionIndex + 1}/3</div><h2 class="section-heading">Sẵn sàng <em>đọc câu</em></h2><div class="round4-layout"><article class="round4-panel"><p class="stage-summary">Gói đã chốt: ${selection.values.map(points => `${points} điểm`).join(" · ")}.</p>${selection.starSlot === state.round4QuestionIndex ? `<span class="round4-badge">Ngôi sao hy vọng đã đặt cho câu này · x2 nếu đúng</span>` : ""}<p class="stage-summary">MC đọc câu hỏi khi admin bắt đầu đồng hồ.</p></article><aside class="round4-panel">${round4Leaderboard()}</aside></div>`;
+      } else if (["questionRead", "question", "stealWindow", "stealAnswer"].includes(mode)) {
+        const isQuestionRead = mode === "questionRead";
+        const isStealWindow = mode === "stealWindow";
+        const isStealAnswer = mode === "stealAnswer";
+        const clockLabel = isStealWindow ? "Thời gian bấm chuông cướp điểm" : "Thời gian suy nghĩ";
+        const clockMax = isStealWindow ? ROUND4_STEAL_SECONDS : round4QuestionSeconds(currentQuestion?.points || 10);
+        const buzzerAvailable = isStealWindow && interactive && playerViewIndex !== currentQuestion?.player && state.round4BuzzWinner < 0;
+        const tieBreaker = isStealAnswer ? `<p class="stage-summary">${escapeHTML(playerName(state.round4BuzzWinner))} đã bấm chuông trước và đang trả lời miệng.</p>` : isStealWindow ? `<p class="stage-summary">${state.round4BuzzWinner >= 0 ? `${escapeHTML(playerName(state.round4BuzzWinner))} đã giành quyền trả lời.` : "Ba thí sinh còn lại có 5 giây để bấm chuông."}</p>` : `<p class="stage-summary">${escapeHTML(activeName)} đang trả lời miệng; admin sẽ xác nhận đúng hoặc sai.</p>`;
+        const status = isQuestionRead
+          ? `<p class="stage-summary">MC đang đọc câu hỏi. Đồng hồ bắt đầu sau khi đọc xong.</p>`
+          : tieBreaker;
+        const timer = isQuestionRead ? `<p class="stage-summary">Thời lượng: ${clockMax} giây</p>` : round4TimerMarkup(clockLabel, state.round4Seconds, clockMax);
+        content = `<div class="eyebrow">Vòng 4 · ${escapeHTML(activeName)} · Câu ${state.round4QuestionIndex + 1}/3</div><div class="round4-layout"><article class="round4-panel">${round4QuestionMarkup(currentQuestion, currentQuestion?.points, currentQuestion?.star)}${status}${buzzerAvailable ? `<button class="round4-buzz-button" type="button" data-player-action="round4-buzz">BẤM CHUÔNG CƯỚP ĐIỂM</button>` : ""}</article><aside class="round4-panel">${timer}${round4Leaderboard()}</aside></div>`;
+      } else if (mode === "questionResult") {
+        const result = state.round4QuestionResult;
+        const outcome = result?.status === "mainCorrect"
+          ? `${playerName(result.mainPlayer)} trả lời đúng, nhận ${result.points * (result.star ? 2 : 1)} điểm${result.star ? " (Ngôi sao x2)" : ""}.`
+          : result?.status === "stealCorrect"
+            ? `${playerName(result.stealPlayer)} cướp đúng +${result.points}; ${playerName(result.mainPlayer)} bị trừ ${result.points} điểm.`
+            : result?.status === "stealWrong"
+              ? `${playerName(result.stealPlayer)} cướp sai, bị trừ ${result.points / 2} điểm.`
+              : `${playerName(result?.mainPlayer ?? playerIndex)} không ghi điểm câu này${result?.star ? ` và bị trừ ${result.points} điểm do Ngôi sao` : ""}; không có thí sinh cướp quyền trả lời.`;
+        content = `<div class="eyebrow">Vòng 4 · Kết quả câu ${state.round4QuestionIndex + 1}/3</div><h2 class="section-heading">Đáp án <em>đã chốt</em></h2><div class="round4-layout"><article class="round4-panel">${round4QuestionMarkup(result, result?.points, result?.star)}<div class="round4-result"><p>${escapeHTML(outcome)}</p><p><strong>Đáp án:</strong> ${escapeHTML(result?.answer || "")}</p></div></article><aside class="round4-panel">${round4Leaderboard()}</aside></div>`;
+      } else if (mode === "turnComplete") {
+        content = `<div class="eyebrow">Vòng 4 · Đã hoàn thành lượt</div><h2 class="section-heading">${escapeHTML(activeName)} <em>hoàn tất</em></h2><p class="edition">Ba câu hỏi đã được chốt. Chờ admin chuyển lượt thi tiếp theo.</p><div class="round4-layout"><article class="round4-panel">${round4Leaderboard()}</article><aside class="round4-panel"><span class="round4-badge">${state.round4TurnIndex + 1}/4 lượt</span></aside></div>`;
+      } else if (mode === "tieIntro") {
+        const names = state.round4TieCandidates.map(index => escapeHTML(playerName(index))).join(" · ");
+        content = `<div class="eyebrow">Câu hỏi phụ · Tranh vị trí ${state.round4TiePosition}</div><h2 class="section-heading">Phân định <em>thứ hạng</em></h2><p class="edition">Đang hòa: ${names}. Tối đa 3 câu hỏi; bấm chuông trong 7 giây. Trả lời sai mất quyền ở câu đó.</p><div class="round4-panel"><span class="round4-badge">Câu phụ ${state.round4TieQuestionsUsed + 1}/3 · Sẵn sàng</span></div>`;
+      } else if (mode === "tieRead" || mode === "tieBuzz" || mode === "tieAnswer") {
+        const isTieRead = mode === "tieRead";
+        const eligible = state.round4TieEligible.includes(playerViewIndex);
+        const canBuzz = mode === "tieBuzz" && interactive && eligible && state.round4TieBuzzWinner < 0;
+        const message = isTieRead
+          ? "MC đang đọc câu phụ. Chuông sẽ mở sau khi đọc xong."
+          : mode === "tieAnswer"
+          ? `${escapeHTML(playerName(state.round4TieBuzzWinner))} đang trả lời miệng.`
+          : "Thí sinh đang hòa có 7 giây để giành chuông.";
+        const tieClock = isTieRead ? `<p class="stage-summary">Chuông mở trong ${ROUND4_TIE_SECONDS} giây sau khi MC đọc xong.</p>` : round4TimerMarkup("Thời gian bấm chuông", state.round4Seconds, ROUND4_TIE_SECONDS);
+        content = `<div class="eyebrow">Câu hỏi phụ ${state.round4TieQuestionsUsed}/3 · Tranh vị trí ${state.round4TiePosition}</div><div class="round4-layout"><article class="round4-panel">${round4QuestionMarkup(state.round4TieCurrentQuestion, 0)}<p class="stage-summary">${message}</p>${canBuzz ? `<button class="round4-buzz-button" type="button" data-player-action="round4-tie-buzz">BẤM CHUÔNG</button>` : ""}</article><aside class="round4-panel">${tieClock}<p class="stage-summary">Đang hòa: ${state.round4TieCandidates.map(index => escapeHTML(playerName(index))).join(" · ")}</p></aside></div>`;
+      } else {
+        const firstPlace = state.round4Placements.find(entry => entry.position === 1);
+        const unresolvedFirst = state.round4UnresolvedTies.find(entry => entry.position === 1);
+        content = `<div class="eyebrow">Vòng 4 · Chung cuộc</div><h1 class="show-title">${firstPlace ? escapeHTML(playerName(firstPlace.player)) : "Kết quả"}<span>${firstPlace ? "Quán quân" : "Đã chốt"}</span></h1>${unresolvedFirst ? `<p class="edition">Chưa phân định vị trí nhất: ${unresolvedFirst.players.map(index => escapeHTML(playerName(index))).join(" · ")}</p>` : ""}<div class="round4-layout"><article class="round4-panel"><div class="panel-heading"><span>Bảng điểm cuối</span><span>Vòng 4</span></div>${round4Leaderboard()}</article><aside class="round4-panel">${state.round4UnresolvedTies.length ? `<p class="stage-summary">Còn vị trí hòa chưa phân định: ${state.round4UnresolvedTies.map(tie => `${tie.position}: ${tie.players.map(index => playerName(index)).join(", ")}`).join(" · ")}</p>` : `<p class="stage-summary">Thứ hạng đã được chốt.</p>`}</aside></div>`;
+      }
+      return `<section class="${sceneClass()}"><div class="eyebrow">Vòng 4 · Vinh quang</div>${content}</section>`;
+    }
+    function roundTransitionScene(round, completed = false) {
+      return `<section class="${sceneClass("intro-scene")}"><div class="eyebrow">${completed ? "Đã hoàn thành" : "Chặng tiếp theo"}</div><h1 class="show-title">Vòng ${round}<span>${completed ? "Đã kết thúc" : "Đang chuẩn bị"}</span></h1><p class="edition">${completed ? "Sẵn sàng chuyển sang Vòng 4." : "Nội dung thi đấu sẽ được bổ sung."}</p></section>`;
+    }
     function playerResultScene() {
       return `<section class="${sceneClass("result-scene")}"><div class="eyebrow">Hoàn thành lượt thi</div><h2 class="section-heading">${escapeHTML(playerName(state.player))}</h2><div class="result-score">${state.scores[state.player] || 0}</div><p class="result-subtitle">điểm sau vòng Xuất phát</p></section>`;
     }
@@ -572,6 +901,11 @@
         case "round2": return round2Scene(false);
         case "round2Result": return round2Scene(false);
         case "round2Scoreboard": return round2ScoreboardScene();
+        case "round3Intro": return round3IntroScene();
+        case "round3": return round3Scene(false);
+        case "round3Result": return round3ResultScene();
+        case "round3Complete": return roundTransitionScene(3, true);
+        case "round4": return round4Scene(false);
         case "playerResult": return playerResultScene();
         case "final": return finalScene();
         default: return introScene();
@@ -581,7 +915,9 @@
       const label = playerViewIndex >= 0 ? `Thí sinh ${playerViewIndex + 1}` : "Màn hình khán giả";
       const active = playerViewIndex >= 0 && state.phase === "playing" && playerViewIndex === state.player;
       const round2Player = playerViewIndex >= 0 && ["round2", "round2Result"].includes(state.phase);
-      const content = round2Player ? round2Scene(true) : playerViewIndex >= 0 && state.phase === "playing" ? playScene(active) : audienceContent();
+      const round3Player = playerViewIndex >= 0 && state.phase === "round3";
+      const round4Player = playerViewIndex >= 0 && state.phase === "round4";
+      const content = round2Player ? round2Scene(true) : round3Player ? round3Scene(true) : round4Player ? round4Scene(true) : playerViewIndex >= 0 && state.phase === "playing" ? playScene(active) : audienceContent();
       return `<div class="app-shell ${playerViewIndex >= 0 ? "contestant-view" : ""}">${masthead(label)}<main>${content}</main>${playerViewIndex < 0 ? scoreboard() : ""}</div>`;
     }
     function activeQuestion() { return QUESTION_SETS[state.player][state.question]; }
@@ -606,6 +942,371 @@
         : "";
       const puzzleControls = `<section class="r2-admin-puzzle"><div class="panel-heading"><span>Lật mảnh ảnh tùy ý</span><span>${state.round2RevealedPieces.filter(Boolean).length}/4</span></div>${round2Puzzle()}<div class="r2-control-row">${ROUND2_ROWS.map((row, index) => `<button type="button" data-action="round2-reveal-piece" data-piece="${index}" class="${state.round2RevealedPieces[index] ? "is-open" : ""}">${state.round2RevealedPieces[index] ? `Úp góc ${index + 1}` : `Lật góc ${index + 1}`}</button>`).join("")}</div>${state.round2Mode !== "finalBuzz" ? `<div class="controls"><button class="control-button danger" data-action="round2-finish">Kết thúc vòng 2 →</button></div>` : ""}</section>`;
       return `<div class="panel-heading"><span>Ra khơi · ${state.round2Mode === "choose" ? "Chọn hàng ngang" : state.round2Mode === "answer" ? "Nhận đáp án" : state.round2Mode === "judging" ? "Chấm hàng ngang" : state.round2Mode === "finalHint" ? "Gợi ý cuối" : state.round2Mode === "finalBuzz" ? "Chuông cuối" : "Trình chiếu"}</span><span>${state.round2OpenRows.filter(Boolean).length}/4 mở${state.round2Mode === "answer" || state.round2Mode === "finalHint" ? ` · ${state.seconds}s` : ""}</span></div>${buzzer}${controls}${puzzleControls}`;
+    }
+    function round3AdminPanel() {
+      const questionIndex = state.round3Question;
+      const question = ROUND3_QUESTIONS[questionIndex];
+      const allClues = round3QuestionClues(questionIndex);
+      const clueCount = state.round3Mode === "answer" ? Math.min(allClues.length, (state.round3ClueStage || 0) + 1) : allClues.length;
+      if (state.round3Mode === "answer") {
+        const submittedCount = state.round3Submissions.filter(Boolean).length;
+        const entries = CONTESTANTS.map((contestant, index) => {
+          const submission = state.round3Submissions[index];
+          return `<article class="round3-entry"><div class="round3-entry-head"><strong>${escapeHTML(contestant.name)}</strong><span>${submission ? `Đã gửi · ${((submission.submittedAtMs || 0) / 1000).toFixed(2)} giây` : "Đang chờ"}</span></div>${submission ? `<p class="round3-entry-answer">${escapeHTML(submission.answer)}</p>` : ""}</article>`;
+        }).join("");
+        return `<div class="panel-heading"><span>Vượt sóng · Câu ${questionIndex + 1}/4</span><span>Đang nhận đáp án</span></div><p class="admin-question">${escapeHTML(question.title)}</p><p class="stage-summary">${submittedCount}/4 thí sinh đã gửi. Gợi ý mở theo đồng hồ riêng; thí sinh có đủ 2 phút để gửi đáp án.</p>${round3TimerMarkup()}${round3ClueList(questionIndex, clueCount)}<div class="round3-entries">${entries}</div>${submittedCount === CONTESTANTS.length ? `<div class="controls"><button class="control-button primary" data-action="round3-close-answers">Đóng đáp án và chấm ngay</button></div>` : ""}`;
+      }
+      const entries = CONTESTANTS.map((contestant, index) => {
+        const submission = state.round3Submissions[index];
+        const judgment = state.round3Judgments[index];
+        return `<article class="round3-entry ${judgment === true ? "correct" : judgment === false ? "wrong" : ""}"><div class="round3-entry-head"><strong>${escapeHTML(contestant.name)}</strong><span>${submission ? `${((submission.submittedAtMs || 0) / 1000).toFixed(2)} giây` : "Không gửi · 0 điểm"}</span></div><p class="round3-entry-answer">${escapeHTML(submission?.answer || "—")}</p>${submission ? `<div class="round3-grade-actions"><button type="button" class="${judgment === true ? "selected-correct" : ""}" data-action="round3-grade" data-player="${index}" data-correct="1">Đúng</button><button type="button" class="${judgment === false ? "selected-wrong" : ""}" data-action="round3-grade" data-player="${index}" data-correct="0">Sai</button></div>` : ""}</article>`;
+      }).join("");
+      return `<div class="panel-heading"><span>Chấm đáp án · Câu ${questionIndex + 1}/4</span><span>Đang chấm</span></div><p class="admin-question">Đáp án chuẩn: ${escapeHTML(question.answer)}</p><p class="stage-summary">Xác nhận từng đáp án. Khi chốt, đáp án đúng được xếp theo thời gian gửi; chưa chấm sẽ tính 0 điểm.</p>${round3TimerMarkup()}${round3ClueList(questionIndex, clueCount)}<div class="round3-entries">${entries}</div><div class="controls"><button class="control-button primary" data-action="round3-finalize">Chốt điểm câu này</button></div>`;
+    }
+    function round3ResultAdminPanel() {
+      const isLastQuestion = state.round3Question === ROUND3_QUESTIONS.length - 1;
+      const result = state.round3Results[state.round3Question];
+      const results = CONTESTANTS.map((contestant, index) => {
+        const submission = result?.submissions?.[index];
+        const points = result?.points?.[index] || 0;
+        return `<div class="round3-entry ${result?.judgments?.[index] === true ? "correct" : submission ? "wrong" : ""}"><div class="round3-entry-head"><strong>${escapeHTML(contestant.name)}</strong><span>${submission ? `${((submission.submittedAtMs || 0) / 1000).toFixed(2)} giây` : "Không gửi"}</span></div><p class="round3-entry-answer">${escapeHTML(submission?.answer || "—")}</p><strong class="round3-points">+${points} điểm</strong></div>`;
+      }).join("");
+      return `<div class="panel-heading"><span>Kết quả · Câu ${state.round3Question + 1}/4</span><span>${escapeHTML(ROUND3_QUESTIONS[state.round3Question].answer)}</span></div><p class="stage-summary">Điểm câu này đã được cộng vào bảng tổng. Điểm Vòng 3: ${state.round3Points.map((points, index) => `${escapeHTML(playerName(index))} ${points}`).join(" · ")}.</p><div class="round3-entries">${results}</div><div class="controls"><button class="control-button primary" data-action="${isLastQuestion ? "finish-round3" : "next-round3-question"}">${isLastQuestion ? "Kết thúc Vòng 3 →" : "Câu tiếp theo →"}</button></div>`;
+    }
+    function refreshRound4State() {
+      try {
+        const latest = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (latest?.phase === "round4") state = { ...createFreshState(), ...latest };
+      } catch (error) {
+        console.error("Không thể đồng bộ trạng thái Vòng 4:", error);
+      }
+    }
+    function startRound4() {
+      if (state.phase !== "round4" || state.round4Mode !== "intro") return;
+      state.round4TurnOrder = CONTESTANTS.map((_, index) => index)
+        .sort((left, right) => state.scores[right] - state.scores[left] || left - right);
+      state.round4TurnIndex = 0;
+      state.round4Selections = [null, null, null, null];
+      state.round4QuestionIndex = 0;
+      state.round4CurrentQuestion = null;
+      state.round4UsedQuestions = { 10: [], 20: [], 30: [] };
+      state.round4Seconds = 0;
+      state.round4DeadlineAt = 0;
+      state.round4BuzzDeadlineAt = 0;
+      state.round4BuzzWinner = -1;
+      state.round4MainPenalized = false;
+      state.round4QuestionResult = null;
+      state.round4Results = [];
+      state.round4StarUsed = [false, false, false, false];
+      state.round4TiePosition = 0;
+      state.round4TieCandidates = [];
+      state.round4TieEligible = [];
+      state.round4TieQuestionsUsed = 0;
+      state.round4TieCurrentQuestion = null;
+      state.round4TieDeadlineAt = 0;
+      state.round4TieBuzzWinner = -1;
+      state.round4Placements = [];
+      state.round4UnresolvedTies = [];
+      state.round4Error = "";
+      state.round4Mode = "select";
+      state.timerRunning = false;
+      publish();
+    }
+    function submitRound4Selection(playerIndex, values, starSlot) {
+      refreshRound4State();
+      if (state.phase !== "round4" || state.round4Mode !== "select" || playerIndex !== round4ActivePlayer()) return;
+      if (!Array.isArray(values) || values.length !== ROUND4_TURN_LENGTH || values.some(points => !ROUND4_TIERS.includes(points))) return;
+      if (!Number.isInteger(starSlot) || starSlot < -1 || starSlot >= ROUND4_TURN_LENGTH) return;
+      if (state.round4StarUsed[playerIndex] && starSlot >= 0) return;
+      state.round4Selections[playerIndex] = { values, starSlot };
+      state.round4QuestionIndex = 0;
+      state.round4Mode = "questionReady";
+      publish();
+    }
+    function revealRound4Question() {
+      if (state.phase !== "round4" || state.round4Mode !== "questionReady") return;
+      const playerIndex = round4ActivePlayer();
+      const selection = state.round4Selections[playerIndex];
+      const slot = state.round4QuestionIndex;
+      if (!selection || slot < 0 || slot >= ROUND4_TURN_LENGTH) return;
+      const points = selection.values[slot];
+      const used = state.round4UsedQuestions[points] || [];
+      const available = ROUND4_BANK[points].map((_, index) => index).filter(index => !used.includes(index));
+      if (!available.length) {
+        state.round4Error = `Đã dùng hết câu hỏi mức ${points} điểm. Không thể bắt đầu câu này.`;
+        publish();
+        return;
+      }
+      const bankIndex = available[Math.floor(Math.random() * available.length)];
+      const bankQuestion = ROUND4_BANK[points][bankIndex];
+      const star = selection.starSlot === slot && !state.round4StarUsed[playerIndex];
+      state.round4UsedQuestions[points] = [...used, bankIndex];
+      if (star) state.round4StarUsed[playerIndex] = true;
+      state.round4CurrentQuestion = {
+        ...bankQuestion,
+        points,
+        star,
+        player: playerIndex,
+        slot,
+        bankIndex
+      };
+      state.round4QuestionResult = null;
+      state.round4BuzzWinner = -1;
+      state.round4MainPenalized = false;
+      state.round4DeadlineAt = 0;
+      state.round4Seconds = 0;
+      state.round4Mode = "questionRead";
+      state.round4Error = "";
+      state.timerRunning = false;
+      publish();
+    }
+    function startRound4QuestionClock() {
+      if (state.phase !== "round4" || state.round4Mode !== "questionRead" || !state.round4CurrentQuestion) return;
+      const duration = round4QuestionSeconds(state.round4CurrentQuestion.points);
+      state.round4DeadlineAt = Date.now() + duration * 1000;
+      state.round4Seconds = duration;
+      state.round4Mode = "question";
+      state.timerRunning = true;
+      publish();
+    }
+    function changeRound4Score(playerIndex, amount) {
+      state.scores[playerIndex] = (state.scores[playerIndex] || 0) + amount;
+      if (amount !== 0) {
+        state.scoreFlashIndex = playerIndex;
+        state.scoreFlashIndices = [playerIndex];
+        state.scoreFlashUntil = Date.now() + 1500;
+      }
+    }
+    function finishRound4Question(status, stealPlayer = -1) {
+      const question = state.round4CurrentQuestion;
+      if (!question) return;
+      const result = {
+        ...question,
+        status,
+        mainPlayer: question.player,
+        stealPlayer,
+        answer: question.answer
+      };
+      state.round4QuestionResult = result;
+      state.round4Results.push(result);
+      state.round4Mode = "questionResult";
+      state.round4Seconds = 0;
+      state.timerRunning = false;
+      publish();
+    }
+    function judgeRound4Main(correct) {
+      if (state.phase !== "round4" || state.round4Mode !== "question" || !state.round4CurrentQuestion) return;
+      const question = state.round4CurrentQuestion;
+      if (Date.now() >= state.round4DeadlineAt) correct = false;
+      if (correct) {
+        changeRound4Score(question.player, question.points * (question.star ? 2 : 1));
+        finishRound4Question("mainCorrect");
+        return;
+      }
+      if (question.star && !state.round4MainPenalized) {
+        changeRound4Score(question.player, -question.points);
+        state.round4MainPenalized = true;
+      }
+      state.round4BuzzWinner = -1;
+      state.round4BuzzDeadlineAt = Date.now() + ROUND4_STEAL_SECONDS * 1000;
+      state.round4Seconds = ROUND4_STEAL_SECONDS;
+      state.round4Mode = "stealWindow";
+      state.timerRunning = true;
+      publish();
+    }
+    function buzzRound4(playerIndex) {
+      refreshRound4State();
+      if (state.phase !== "round4" || state.round4Mode !== "stealWindow" || state.round4BuzzWinner >= 0) return;
+      if (playerIndex === state.round4CurrentQuestion?.player || Date.now() >= state.round4BuzzDeadlineAt) return;
+      state.round4BuzzWinner = playerIndex;
+      state.round4Mode = "stealAnswer";
+      state.timerRunning = false;
+      publish();
+    }
+    function judgeRound4Steal(correct) {
+      if (state.phase !== "round4" || state.round4Mode !== "stealAnswer" || state.round4BuzzWinner < 0) return;
+      const question = state.round4CurrentQuestion;
+      const stealPlayer = state.round4BuzzWinner;
+      if (correct) {
+        changeRound4Score(stealPlayer, question.points);
+        if (!state.round4MainPenalized) {
+          changeRound4Score(question.player, -question.points);
+          state.round4MainPenalized = true;
+        }
+        finishRound4Question("stealCorrect", stealPlayer);
+      } else {
+        changeRound4Score(stealPlayer, -(question.points / 2));
+        finishRound4Question("stealWrong", stealPlayer);
+      }
+    }
+    function finishRound4WithoutSteal() {
+      if (state.phase === "round4" && state.round4Mode === "stealWindow") finishRound4Question("noSteal");
+    }
+    function advanceRound4Question() {
+      if (state.phase !== "round4" || state.round4Mode !== "questionResult") return;
+      if (state.round4QuestionIndex + 1 < ROUND4_TURN_LENGTH) {
+        state.round4QuestionIndex += 1;
+        state.round4CurrentQuestion = null;
+        state.round4QuestionResult = null;
+        state.round4Mode = "questionReady";
+      } else {
+        state.round4CurrentQuestion = null;
+        state.round4Mode = "turnComplete";
+      }
+      publish();
+    }
+    function resolveRound4Placements() {
+      const assigned = new Set(state.round4Placements.map(entry => entry.player));
+      state.round4UnresolvedTies.forEach(tie => tie.players.forEach(index => assigned.add(index)));
+      for (let position = 1; position <= 2; position += 1) {
+        if (state.round4Placements.some(entry => entry.position === position) || state.round4UnresolvedTies.some(tie => tie.position === position)) continue;
+        const remaining = CONTESTANTS.map((_, index) => index).filter(index => !assigned.has(index));
+        if (!remaining.length) break;
+        const highest = Math.max(...remaining.map(index => state.scores[index] || 0));
+        const candidates = remaining.filter(index => (state.scores[index] || 0) === highest);
+        if (candidates.length === 1) {
+          state.round4Placements.push({ position, player: candidates[0] });
+          assigned.add(candidates[0]);
+          continue;
+        }
+        if (state.round4TieQuestionsUsed >= ROUND4_TIE_QUESTIONS.length) {
+          state.round4UnresolvedTies.push({ position, players: candidates });
+          candidates.forEach(index => assigned.add(index));
+          continue;
+        }
+        state.round4TiePosition = position;
+        state.round4TieCandidates = candidates;
+        state.round4TieEligible = [...candidates];
+        state.round4TieCurrentQuestion = null;
+        state.round4TieBuzzWinner = -1;
+        state.round4Mode = "tieIntro";
+        state.round4Seconds = 0;
+        state.timerRunning = false;
+        publish();
+        return;
+      }
+      state.round4Mode = "complete";
+      state.round4Seconds = 0;
+      state.timerRunning = false;
+      publish();
+    }
+    function nextRound4Turn() {
+      if (state.phase !== "round4" || state.round4Mode !== "turnComplete") return;
+      if (state.round4TurnIndex + 1 < state.round4TurnOrder.length) {
+        state.round4TurnIndex += 1;
+        state.round4QuestionIndex = 0;
+        state.round4QuestionResult = null;
+        state.round4CurrentQuestion = null;
+        state.round4Mode = "select";
+        publish();
+        return;
+      }
+      resolveRound4Placements();
+    }
+    function startRound4TieQuestion() {
+      if (state.phase !== "round4" || state.round4Mode !== "tieIntro") return;
+      if (state.round4TieQuestionsUsed >= ROUND4_TIE_QUESTIONS.length) {
+        state.round4UnresolvedTies.push({ position: state.round4TiePosition, players: [...state.round4TieCandidates] });
+        state.round4TieCandidates = [];
+        resolveRound4Placements();
+        return;
+      }
+      state.round4TieCurrentQuestion = ROUND4_TIE_QUESTIONS[state.round4TieQuestionsUsed];
+      state.round4TieQuestionsUsed += 1;
+      state.round4TieEligible = [...state.round4TieCandidates];
+      state.round4TieBuzzWinner = -1;
+      state.round4TieDeadlineAt = 0;
+      state.round4Seconds = 0;
+      state.round4Mode = "tieRead";
+      state.timerRunning = false;
+      publish();
+    }
+    function startRound4TieClock() {
+      if (state.phase !== "round4" || state.round4Mode !== "tieRead") return;
+      state.round4TieDeadlineAt = Date.now() + ROUND4_TIE_SECONDS * 1000;
+      state.round4Seconds = ROUND4_TIE_SECONDS;
+      state.round4Mode = "tieBuzz";
+      state.timerRunning = true;
+      publish();
+    }
+    function nextRound4TieQuestion() {
+      state.round4TieCurrentQuestion = null;
+      state.round4TieBuzzWinner = -1;
+      state.round4TieEligible = [...state.round4TieCandidates];
+      state.round4Seconds = 0;
+      state.timerRunning = false;
+      if (state.round4TieQuestionsUsed >= ROUND4_TIE_QUESTIONS.length) {
+        state.round4UnresolvedTies.push({ position: state.round4TiePosition, players: [...state.round4TieCandidates] });
+        state.round4TieCandidates = [];
+        resolveRound4Placements();
+        return;
+      }
+      state.round4Mode = "tieIntro";
+      publish();
+    }
+    function buzzRound4Tie(playerIndex) {
+      refreshRound4State();
+      if (state.phase !== "round4" || state.round4Mode !== "tieBuzz" || state.round4TieBuzzWinner >= 0) return;
+      if (!state.round4TieEligible.includes(playerIndex) || Date.now() >= state.round4TieDeadlineAt) return;
+      state.round4TieBuzzWinner = playerIndex;
+      state.round4Mode = "tieAnswer";
+      publish();
+    }
+    function judgeRound4Tie(correct) {
+      if (state.phase !== "round4" || state.round4Mode !== "tieAnswer" || state.round4TieBuzzWinner < 0) return;
+      const playerIndex = state.round4TieBuzzWinner;
+      if (correct) {
+        state.round4Placements.push({ position: state.round4TiePosition, player: playerIndex });
+        state.round4TieCandidates = state.round4TieCandidates.filter(index => index !== playerIndex);
+        state.round4TieCurrentQuestion = null;
+        state.round4TieBuzzWinner = -1;
+        state.timerRunning = false;
+        resolveRound4Placements();
+        return;
+      }
+      state.round4TieEligible = state.round4TieEligible.filter(index => index !== playerIndex);
+      state.round4TieBuzzWinner = -1;
+      if (state.round4TieEligible.length && Date.now() < state.round4TieDeadlineAt) {
+        state.round4Mode = "tieBuzz";
+        state.timerRunning = true;
+        publish();
+      } else {
+        nextRound4TieQuestion();
+      }
+    }
+    function round4AdminPanel() {
+      const playerIndex = round4ActivePlayer();
+      const contestantName = playerIndex >= 0 ? playerName(playerIndex) : "Thí sinh";
+      const question = state.round4CurrentQuestion;
+      if (state.round4Mode === "intro") return `<div class="panel-heading"><span>Giới thiệu Vòng 4</span></div><p class="admin-question">Vinh quang · Vòng thi quyết định</p><p class="stage-summary">Thứ tự thi xếp theo điểm sau Vòng 3. Mỗi thí sinh chọn 3 mức điểm; 10/20/30 điểm có lần lượt 10/15/20 giây. Ngôi sao đúng x2, sai trừ điểm gốc. Cướp đúng được điểm gốc và trừ người đang thi; cướp sai bị trừ một nửa. Hệ thống có 12 câu mỗi mức để không lặp giữa các thí sinh.</p><div class="controls"><button class="control-button primary" data-action="round4-start">Bắt đầu Vòng 4 →</button></div>`;
+      if (state.round4Mode === "select") return `<div class="panel-heading"><span>Chọn gói câu hỏi</span><span>Lượt ${state.round4TurnIndex + 1}/4</span></div><p class="admin-question">Đến lượt ${escapeHTML(contestantName)}</p><p class="stage-summary">Thí sinh đang chọn 3 mức điểm và có thể đặt Ngôi sao hy vọng trên trang cá nhân.</p>${round4Leaderboard()}${state.round4Error ? `<p class="stage-summary">${escapeHTML(state.round4Error)}</p>` : ""}`;
+      if (state.round4Mode === "questionReady") {
+        const selection = state.round4Selections[playerIndex];
+        const star = selection?.starSlot === state.round4QuestionIndex;
+        return `<div class="panel-heading"><span>Sẵn sàng đọc câu ${state.round4QuestionIndex + 1}/3</span><span>${escapeHTML(contestantName)}</span></div><p class="admin-question">Gói điểm: ${selection?.values.map(value => `${value} điểm`).join(" · ") || ""}</p><p class="stage-summary">${star ? "Ngôi sao hy vọng được đặt cho câu này; hãy thông báo trước khi đọc." : "Không đặt Ngôi sao cho câu này."} Bấm đọc câu để rút câu hỏi; đồng hồ bắt đầu sau khi MC đọc xong.</p><div class="controls"><button class="control-button primary" data-action="round4-question-start">Đọc câu ${state.round4QuestionIndex + 1} · ${selection?.values[state.round4QuestionIndex]} điểm →</button></div>${state.round4Error ? `<p class="stage-summary">${escapeHTML(state.round4Error)}</p>` : ""}`;
+      }
+      if (state.round4Mode === "questionRead") return `<div class="panel-heading"><span>Đang đọc câu ${state.round4QuestionIndex + 1}/3</span><span>${escapeHTML(contestantName)}</span></div>${round4QuestionMarkup(question, question?.points, question?.star)}<p class="admin-question">Đáp án chuẩn: ${escapeHTML(question?.answer || "")}</p><p class="stage-summary">Đợi MC đọc hết câu hỏi, sau đó mới bắt đầu thời gian suy nghĩ.</p><div class="controls"><button class="control-button primary" data-action="round4-clock-start">Bắt đầu tính ${round4QuestionSeconds(question?.points || 10)} giây →</button></div>`;
+      if (state.round4Mode === "question") return `<div class="panel-heading"><span>Đang thi · Câu ${state.round4QuestionIndex + 1}/3</span><span>${escapeHTML(contestantName)}</span></div>${round4QuestionMarkup(question, question?.points, question?.star)}<p class="admin-question">Đáp án chuẩn: ${escapeHTML(question?.answer || "")}</p>${round4TimerMarkup("Thời gian suy nghĩ", state.round4Seconds, round4QuestionSeconds(question?.points || 10))}<p class="stage-summary">Nghe câu trả lời miệng rồi xác nhận kết quả.</p><div class="round4-actions"><button class="primary" data-action="round4-main-grade" data-correct="1">Đúng</button><button class="danger" data-action="round4-main-grade" data-correct="0">Sai</button></div>`;
+      if (state.round4Mode === "stealWindow") return `<div class="panel-heading"><span>Cướp điểm</span><span>Đang chờ chuông</span></div>${round4QuestionMarkup(question, question?.points, question?.star)}<p class="admin-question">Đáp án chuẩn: ${escapeHTML(question?.answer || "")}</p>${round4TimerMarkup("Còn lại để bấm chuông", state.round4Seconds, ROUND4_STEAL_SECONDS)}<p class="stage-summary">Ba thí sinh còn lại có 5 giây để bấm chuông.</p>`;
+      if (state.round4Mode === "stealAnswer") return `<div class="panel-heading"><span>Chấm câu cướp điểm</span><span>${escapeHTML(playerName(state.round4BuzzWinner))}</span></div>${round4QuestionMarkup(question, question?.points, question?.star)}<p class="admin-question">Đáp án chuẩn: ${escapeHTML(question?.answer || "")}</p><p class="stage-summary">Người cướp trả lời đúng được ${question?.points} điểm; trả lời sai bị trừ ${question?.points / 2} điểm.</p><div class="round4-actions"><button class="primary" data-action="round4-steal-grade" data-correct="1">Cướp đúng</button><button class="danger" data-action="round4-steal-grade" data-correct="0">Cướp sai</button></div>`;
+      if (state.round4Mode === "questionResult") {
+        const result = state.round4QuestionResult;
+        const resultText = result?.status === "mainCorrect"
+          ? `${playerName(result.mainPlayer)} đúng · +${result.points * (result.star ? 2 : 1)} điểm${result.star ? " (x2)" : ""}.`
+          : result?.status === "stealCorrect"
+            ? `${playerName(result.stealPlayer)} cướp đúng · +${result.points}; ${playerName(result.mainPlayer)} · −${result.points}.`
+            : result?.status === "stealWrong"
+              ? `${playerName(result.stealPlayer)} cướp sai · −${result.points / 2}.`
+              : `${contestantName} không ghi điểm câu này${result?.star ? ` và bị trừ ${result.points} điểm do Ngôi sao` : ""}; không có người cướp được câu hỏi.`;
+        return `<div class="panel-heading"><span>Kết quả câu ${state.round4QuestionIndex + 1}/3</span><span>${result?.points || 0} điểm</span></div>${round4QuestionMarkup(result, result?.points, result?.star)}<p class="admin-question">Đáp án: ${escapeHTML(result?.answer || "")}</p><p class="stage-summary">${escapeHTML(resultText)}</p><div class="controls"><button class="control-button primary" data-action="round4-next-question">${state.round4QuestionIndex + 1 < ROUND4_TURN_LENGTH ? "Câu tiếp theo →" : "Hoàn tất lượt →"}</button></div>`;
+      }
+      if (state.round4Mode === "turnComplete") return `<div class="panel-heading"><span>Đã hoàn thành lượt ${state.round4TurnIndex + 1}/4</span></div><p class="admin-question">${escapeHTML(contestantName)} đã trả lời đủ 3 câu.</p>${round4Leaderboard()}<div class="controls"><button class="control-button primary" data-action="round4-next-turn">${state.round4TurnIndex + 1 < state.round4TurnOrder.length ? "Chuyển lượt thi →" : "Xác định thứ hạng →"}</button></div>`;
+      if (state.round4Mode === "tieIntro") return `<div class="panel-heading"><span>Câu hỏi phụ</span><span>Vị trí ${state.round4TiePosition}</span></div><p class="admin-question">Các thí sinh đang hòa: ${state.round4TieCandidates.map(index => escapeHTML(playerName(index))).join(" · ")}</p><p class="stage-summary">Câu phụ ${state.round4TieQuestionsUsed + 1}/3. Đọc xong câu mới mở chuông trong 7 giây; người trả lời sai mất quyền ở câu đó.</p><div class="controls"><button class="control-button primary" data-action="round4-tie-start">Đọc câu phụ →</button></div>`;
+      if (state.round4Mode === "tieRead") return `<div class="panel-heading"><span>Đang đọc câu phụ</span><span>Vị trí ${state.round4TiePosition}</span></div><p class="admin-question">${escapeHTML(state.round4TieCurrentQuestion?.question || "")}</p><p class="stage-summary">Đáp án chuẩn: ${escapeHTML(state.round4TieCurrentQuestion?.answer || "")}</p><p class="stage-summary">Sau khi MC đọc hết câu hỏi, mở đồng hồ bấm chuông.</p><div class="controls"><button class="control-button primary" data-action="round4-tie-clock-start">Mở chuông ${ROUND4_TIE_SECONDS} giây →</button></div>`;
+      if (state.round4Mode === "tieBuzz") return `<div class="panel-heading"><span>Câu phụ ${state.round4TieQuestionsUsed}/3</span><span>Đang nhận chuông</span></div><p class="admin-question">${escapeHTML(state.round4TieCurrentQuestion?.question || "")}</p><p class="stage-summary">Đáp án: ${escapeHTML(state.round4TieCurrentQuestion?.answer || "")}</p>${round4TimerMarkup("Thời gian bấm chuông", state.round4Seconds, ROUND4_TIE_SECONDS)}<p class="stage-summary">Đang chờ: ${state.round4TieEligible.map(index => escapeHTML(playerName(index))).join(" · ") || "Không còn thí sinh đủ quyền ở câu này."}</p>`;
+      if (state.round4Mode === "tieAnswer") return `<div class="panel-heading"><span>Chấm câu hỏi phụ</span><span>${escapeHTML(playerName(state.round4TieBuzzWinner))}</span></div><p class="admin-question">${escapeHTML(state.round4TieCurrentQuestion?.question || "")}</p><p class="stage-summary">Đáp án chuẩn: ${escapeHTML(state.round4TieCurrentQuestion?.answer || "")}</p>${round4TimerMarkup("Thời gian bấm chuông còn lại", state.round4Seconds, ROUND4_TIE_SECONDS)}<div class="round4-actions"><button class="primary" data-action="round4-tie-grade" data-correct="1">Đúng · Chốt vị trí</button><button class="danger" data-action="round4-tie-grade" data-correct="0">Sai · Mất quyền câu này</button></div>`;
+      const champion = state.round4Placements.find(entry => entry.position === 1);
+      return `<div class="panel-heading"><span>Vòng 4 đã kết thúc</span><span>Chung cuộc</span></div><p class="admin-question">${champion ? `Quán quân: ${escapeHTML(playerName(champion.player))}` : "Chưa phân định được quán quân."}</p>${round4Leaderboard()}${state.round4UnresolvedTies.length ? `<p class="stage-summary">Hòa chưa phân định: ${state.round4UnresolvedTies.map(tie => `vị trí ${tie.position}: ${tie.players.map(index => playerName(index)).join(", ")}`).join(" · ")}</p>` : ""}`;
     }
     function nextRound2Picker(afterIndex) {
       for (let offset = 1; offset <= CONTESTANTS.length; offset += 1) {
@@ -835,7 +1536,12 @@
       if (state.phase === "round2Intro") return `<div class="panel-heading"><span>Giới thiệu vòng 2</span></div><p class="admin-question">Ra khơi · Từ khóa bí mật</p><p class="stage-summary">Cả bốn thí sinh cùng nhập đáp án trong 45 giây cho mỗi hàng. Từ khóa có thể được bấm chuông bất kỳ lúc nào.</p><div class="controls"><button class="control-button primary" data-action="round2-start">Bắt đầu vòng 2 →</button></div>`;
       if (state.phase === "round2") return round2AdminPanel();
       if (state.phase === "round2Result") return `<div class="panel-heading"><span>Vòng 2 đã kết thúc</span></div><p class="admin-question">${state.round2Winner >= 0 ? `${escapeHTML(playerName(state.round2Winner))} tìm ra ${ROUND2_KEYWORD} và nhận ${state.round2KeywordPoints} điểm.` : "Không có thí sinh nào tìm ra Từ khóa."}</p><p class="stage-summary">Tổng điểm đã được lưu. Bấm chuyển tiếp để chiếu tổng kết điểm cho khán giả và 4 thí sinh.</p><div class="controls"><button class="control-button primary" data-action="round2-show-scoreboard">Chuyển tiếp: Tổng kết điểm →</button></div>`;
-      if (state.phase === "round2Scoreboard") return `<div class="panel-heading"><span>Đang trình chiếu</span></div><p class="admin-question">Bảng tổng kết điểm sau vòng 2</p><p class="stage-summary">Khán giả và bốn thí sinh đang xem tổng điểm.</p><div class="controls"><button class="control-button" data-action="round2-back-result">Quay lại kết quả vòng 2</button></div>`;
+      if (state.phase === "round2Scoreboard") return `<div class="panel-heading"><span>Đang trình chiếu</span></div><p class="admin-question">Bảng tổng kết điểm sau vòng 2</p><p class="stage-summary">Khán giả và bốn thí sinh đang xem tổng điểm.</p><div class="controls"><button class="control-button" data-action="back-round1">Quay lại Vòng 1</button><button class="control-button primary" data-action="go-round3">Chuyển tiếp: Vòng 3 →</button></div>`;
+      if (state.phase === "round3Intro") return `<div class="panel-heading"><span>Giới thiệu Vòng 3</span></div><p class="admin-question">Vượt sóng · Bốn câu suy luận</p><p class="stage-summary">Mỗi câu có 2 phút để suy luận và gửi đáp án. Gợi ý tự mở theo các mốc 0, 8, 16 và 24 giây; admin xác nhận đáp án rồi hệ thống cộng 40, 30, 20, 10 điểm theo thứ tự gửi.</p><div class="controls"><button class="control-button primary" data-action="start-round3">Bắt đầu Vòng 3 →</button></div>`;
+      if (state.phase === "round3") return round3AdminPanel();
+      if (state.phase === "round3Result") return round3ResultAdminPanel();
+      if (state.phase === "round3Complete") return `<div class="panel-heading"><span>Đã hoàn thành</span></div><p class="admin-question">Vòng 3 đã kết thúc</p><p class="stage-summary">Màn khán giả và thí sinh đang chờ chuyển sang Vòng 4.</p><div class="controls"><button class="control-button" data-action="go-round3">Quay lại Vòng 3</button><button class="control-button primary" data-action="go-round4">Chuyển tiếp: Vòng 4 →</button></div>`;
+      if (state.phase === "round4") return round4AdminPanel();
       if (state.phase === "playing") {
         const current = activeQuestion();
         return `<div class="panel-heading"><span>Đang diễn ra</span><span>${state.seconds}s</span></div><div class="eyebrow">${escapeHTML(playerName(state.player))} · Câu ${state.question + 1}/10 · ${escapeHTML(current[0])}</div><p class="admin-question">${escapeHTML(current[1])}</p>${state.answerVisible ? `<p class="admin-answer">Đáp án: ${escapeHTML(current[2])}</p>` : ""}<p class="stage-summary">${state.judged ? `${state.judgment === "correct" ? "Đúng · +10 điểm." : "Sai."} Câu tiếp theo sau 4 giây.` : `${state.seconds === 0 ? "Hết giờ. " : ""}Nghe câu trả lời miệng rồi chọn kết quả.`}</p><div class="controls"><button class="control-button" data-action="reveal" ${state.judged ? "disabled" : ""}>${state.answerVisible ? "Ẩn đáp án" : "Xem đáp án"}</button><button class="control-button primary" data-action="correct" ${state.judged ? "disabled" : ""}>Đúng · +10</button><button class="control-button" data-action="incorrect" ${state.judged ? "disabled" : ""}>Sai</button><button class="control-button danger" data-action="end-turn">Dừng lượt</button></div>`;
@@ -852,7 +1558,7 @@
         <main class="admin-shell"><div class="admin-title"><div><div class="eyebrow">Điều khiển chương trình</div><h1>Đạo diễn trực tiếp</h1></div><span class="stage-summary">${state.phase === "playing" ? `Thí sinh ${state.player + 1} · ${state.seconds} giây` : "Sẵn sàng"}</span></div>
         <div class="admin-grid"><section class="admin-panel">${adminCurrentPanel()}</section><aside><section class="admin-panel"><div class="panel-heading"><span>Bảng điểm</span><span>Hiện trực tiếp</span></div><div class="admin-score-list">${CONTESTANTS.map((contestant, index) => {
           const eliminated = (state.phase === "round2" || state.phase === "round2Result") && state.round2Eliminated[index];
-          return `<div class="admin-score-row ${state.phase === "playing" && state.player === index ? "current" : ""} ${eliminated ? "eliminated" : ""} ${isScoreFlashing(index) ? "score-pop" : ""}"><div class="admin-score-identity"><span>${index + 1}. ${escapeHTML(contestant.name)}${eliminated ? " · Dừng vòng 2" : ""}</span><b>${state.scores[index] ?? 0}</b></div><div class="score-adjust-controls"><input id="score-adjust-${index}" type="number" min="0" step="1" value="10" aria-label="Số điểm điều chỉnh cho ${escapeHTML(contestant.name)}"><button type="button" data-action="adjust-score" data-player="${index}" data-direction="1" title="Cộng điểm" aria-label="Cộng điểm cho ${escapeHTML(contestant.name)}">+</button><button type="button" data-action="adjust-score" data-player="${index}" data-direction="-1" title="Trừ điểm" aria-label="Trừ điểm cho ${escapeHTML(contestant.name)}">−</button></div></div>`;
+          return `<div class="admin-score-row ${(state.phase === "playing" && state.player === index) || (state.phase === "round4" && (round4ActivePlayer() === index || state.round4BuzzWinner === index || state.round4TieBuzzWinner === index)) ? "current" : ""} ${eliminated ? "eliminated" : ""} ${isScoreFlashing(index) ? "score-pop" : ""}"><div class="admin-score-identity"><span>${index + 1}. ${escapeHTML(contestant.name)}${eliminated ? " · Dừng vòng 2" : ""}</span><b>${state.scores[index] ?? 0}</b></div><div class="score-adjust-controls"><input id="score-adjust-${index}" type="number" min="0" step="1" value="10" aria-label="Số điểm điều chỉnh cho ${escapeHTML(contestant.name)}"><button type="button" data-action="adjust-score" data-player="${index}" data-direction="1" title="Cộng điểm" aria-label="Cộng điểm cho ${escapeHTML(contestant.name)}">+</button><button type="button" data-action="adjust-score" data-player="${index}" data-direction="-1" title="Trừ điểm" aria-label="Trừ điểm cho ${escapeHTML(contestant.name)}">−</button></div></div>`;
         }).join("")}</div></section><section class="admin-panel"><div class="panel-heading"><span>Mở các màn hình</span></div><nav class="link-list"><a href="/khan-gia" target="_blank">Màn khán giả ↗</a>${CONTESTANTS.map((contestant, index) => `<a href="/thisinh-${index + 1}" target="_blank">Màn ${escapeHTML(contestant.name)} ↗</a>`).join("")}</nav></section><section class="admin-panel"><div class="panel-heading"><span>Trạng thái</span></div><p class="stage-summary">${state.phase === "playing" ? state.seconds === 0 ? "Hết giờ. Chờ quản trị viên xử lý câu hiện tại." : "Chờ quản trị viên chấm câu trả lời miệng." : "Màn khán giả và thí sinh sẽ cập nhật theo thao tác tại đây."}</p><div class="controls"><button class="control-button danger" data-action="reset">Xóa dữ liệu, chơi lại</button></div></section></aside></div></main></div>`;
     }
     function render() {
@@ -864,6 +1570,9 @@
       const activeElement = document.activeElement;
       const draftSelectors = [
         '[data-player-form="row-answer"] input[name="answer"]',
+        '[data-player-form="round3-answer"] input[name="answer"]',
+        ...[0, 1, 2].map(slot => `[data-player-form="round4-selection"] select[name="tier-${slot}"]`),
+        '[data-player-form="round4-selection"] select[name="starSlot"]',
         '#round2-final-points',
         ...CONTESTANTS.map((_, index) => `#score-adjust-${index}`)
       ];
@@ -885,7 +1594,7 @@
       document.title = isAdmin ? "Bàn điều khiển | Đường Đến Vinh Quang" : "Đường Đến Vinh Quang | 11A1";
       document.getElementById("app").innerHTML = isAdmin ? adminPage() : audiencePage();
       if (isAdmin) bindAdmin();
-      if (playerViewIndex >= 0 && ((state.phase === "playing" && playerViewIndex === state.player) || ["round2", "round2Result"].includes(state.phase))) bindPlayer();
+      if (playerViewIndex >= 0 && ((state.phase === "playing" && playerViewIndex === state.player) || ["round2", "round2Result", "round3", "round4"].includes(state.phase))) bindPlayer();
       preserved.forEach(draft => {
         const element = document.querySelector(draft.selector);
         if (!element) return;
@@ -912,10 +1621,24 @@
       const duration = state.phase === "round2" && state.round2Mode === "answer" ? ROUND2_ANSWER_SECONDS : state.phase === "round2" && state.round2Mode === "finalHint" ? ROUND2_FINAL_HINT_SECONDS : 20;
       document.querySelectorAll(".progress-fill").forEach(element => element.style.width = `${Math.max(0, Math.min(100, state.seconds / duration * 100))}%`);
       document.querySelectorAll(".timer-box").forEach(element => element.classList.toggle("is-urgent", state.seconds <= 10));
+      const questionSeconds = Math.max(0, state.round3Seconds || 0);
+      const formatRound3Time = seconds => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      document.querySelectorAll("[data-round3-elapsed]").forEach(element => element.textContent = String(Math.floor((state.round3ElapsedMs || 0) / 1000)));
+      document.querySelectorAll('[data-round3-clock="question"]').forEach(element => element.textContent = formatRound3Time(questionSeconds));
+      document.querySelectorAll('[data-round3-progress="question"]').forEach(element => element.style.width = `${Math.max(0, Math.min(100, questionSeconds / ROUND3_QUESTION_SECONDS * 100))}%`);
+      document.querySelectorAll('[data-round3-timer="question"]').forEach(element => element.classList.toggle("is-urgent", questionSeconds <= 10));
+      const round4Seconds = Math.max(0, state.round4Seconds || 0);
+      document.querySelectorAll("[data-round4-clock]").forEach(element => element.textContent = String(round4Seconds).padStart(2, "0"));
+      document.querySelectorAll("[data-round4-timer]").forEach(element => element.classList.toggle("is-urgent", round4Seconds <= 5));
+      document.querySelectorAll("[data-round4-progress]").forEach(element => {
+        const duration = Number(element.dataset.round4Progress) || 1;
+        element.style.width = `${Math.max(0, Math.min(100, round4Seconds / duration * 100))}%`;
+      });
       const adminTimer = document.querySelector(".admin-grid > .admin-panel > .panel-heading span:last-child");
       if (adminTimer && state.phase === "playing") adminTimer.textContent = `${state.seconds}s`;
       const adminStatus = document.querySelector(".admin-title .stage-summary");
       if (adminStatus && state.phase === "playing") adminStatus.textContent = `Thí sinh ${state.player + 1} · ${state.seconds} giây`;
+      if (adminStatus && state.phase === "round4") adminStatus.textContent = `${round4ActivePlayer() >= 0 ? playerName(round4ActivePlayer()) : "Vòng 4"} · ${state.round4Mode}`;
       const nextQuestionButton = document.querySelector('[data-action="next-question"]');
       if (nextQuestionButton && state.seconds === 0 && state.question < 9) nextQuestionButton.textContent = "Hoàn tất lượt →";
     }
@@ -936,14 +1659,131 @@
       document.querySelectorAll("[data-player-action='buzz-keyword']").forEach(button => button.addEventListener("click", () => {
         buzzRound2(playerViewIndex);
       }));
+      document.querySelectorAll("[data-player-action='round4-buzz']").forEach(button => button.addEventListener("click", () => {
+        buzzRound4(playerViewIndex);
+      }));
+      document.querySelectorAll("[data-player-action='round4-tie-buzz']").forEach(button => button.addEventListener("click", () => {
+        buzzRound4Tie(playerViewIndex);
+      }));
+      document.querySelectorAll("[data-player-form='round4-selection']").forEach(form => form.addEventListener("submit", event => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const values = [0, 1, 2].map(index => Number(formData.get(`tier-${index}`)));
+        const starSlot = Number(formData.get("starSlot"));
+        submitRound4Selection(playerViewIndex, values, starSlot);
+      }));
       document.querySelectorAll("[data-player-form]").forEach(form => form.addEventListener("submit", event => {
         event.preventDefault();
         const answer = new FormData(form).get("answer");
         if (form.dataset.playerForm === "row-answer") submitRound2Answer(playerViewIndex, answer);
+        if (form.dataset.playerForm === "round3-answer") submitRound3Answer(playerViewIndex, answer);
       }));
     }
     function bindAdmin() {
       document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => handleAction(button.dataset.action, button)));
+    }
+    function resetRound3Data() {
+      state.round3Points.forEach((points, index) => {
+        state.scores[index] -= points;
+      });
+      state.round3Question = 0;
+      state.round3Mode = "intro";
+      state.round3StartedAt = 0;
+      state.round3DeadlineAt = 0;
+      state.round3ElapsedMs = 0;
+      state.round3Seconds = 0;
+      state.round3ClueStage = 0;
+      state.round3Submissions = [null, null, null, null];
+      state.round3Judgments = [null, null, null, null];
+      state.round3Points = [0, 0, 0, 0];
+      state.round3Results = [null, null, null, null];
+      state.timerRunning = false;
+    }
+    function startRound3Question(questionIndex) {
+      const now = Date.now();
+      state.phase = "round3";
+      state.round3Question = questionIndex;
+      state.round3Mode = "answer";
+      state.round3StartedAt = now;
+      state.round3DeadlineAt = now + ROUND3_QUESTION_SECONDS * 1000;
+      state.round3ElapsedMs = 0;
+      state.round3Seconds = ROUND3_QUESTION_SECONDS;
+      state.round3ClueStage = 0;
+      state.round3Submissions = [null, null, null, null];
+      state.round3Judgments = [null, null, null, null];
+      state.timerRunning = true;
+      publish();
+    }
+    function startRound3() {
+      if (state.phase !== "round3Intro") return;
+      resetRound3Data();
+      startRound3Question(0);
+    }
+    function closeRound3Answers() {
+      if (state.phase !== "round3" || state.round3Mode !== "answer") return;
+      state.round3ElapsedMs = Math.max(0, Date.now() - state.round3StartedAt);
+      state.round3Mode = "judging";
+      publish();
+    }
+    function submitRound3Answer(playerIndex, answer) {
+      const cleanAnswer = String(answer || "").trim();
+      if (!cleanAnswer || !Number.isInteger(playerIndex) || playerIndex < 0 || playerIndex >= CONTESTANTS.length) return;
+      const submittedAt = typeof performance !== "undefined" ? performance.timeOrigin + performance.now() : Date.now();
+      try {
+        const latest = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (latest?.phase === "round3" && latest.round3Question === state.round3Question) {
+          state = { ...createFreshState(), ...latest };
+        }
+      } catch (error) {
+        console.error("Không thể đồng bộ đáp án Vòng 3:", error);
+      }
+      if (state.phase !== "round3" || state.round3Mode !== "answer" || Date.now() >= state.round3DeadlineAt || state.round3Submissions[playerIndex]) return;
+      state.round3Submissions[playerIndex] = {
+        answer: cleanAnswer,
+        submittedAtMs: Math.max(0, Math.round((submittedAt - state.round3StartedAt) / 10) * 10)
+      };
+      if (state.round3Submissions.every(Boolean)) {
+        closeRound3Answers();
+        return;
+      }
+      publish();
+    }
+    function gradeRound3Answer(playerIndex, correct) {
+      if (!Number.isInteger(playerIndex) || playerIndex < 0 || playerIndex >= CONTESTANTS.length) return;
+      if (state.phase !== "round3" || state.round3Mode !== "judging" || !state.round3Submissions[playerIndex]) return;
+      state.round3Judgments[playerIndex] = correct;
+      publish();
+    }
+    function finalizeRound3Question() {
+      if (state.phase !== "round3" || state.round3Mode !== "judging") return;
+      const correctEntries = state.round3Submissions
+        .map((submission, index) => ({ submission, index }))
+        .filter(entry => entry.submission && state.round3Judgments[entry.index] === true)
+        .sort((left, right) => left.submission.submittedAtMs - right.submission.submittedAtMs || left.index - right.index);
+      const points = [0, 0, 0, 0];
+      correctEntries.forEach((entry, rank) => {
+        points[entry.index] = ROUND3_POINTS[rank] || 0;
+      });
+      points.forEach((earned, index) => {
+        state.scores[index] += earned;
+        state.round3Points[index] += earned;
+      });
+      const awarded = correctEntries.map(entry => entry.index);
+      if (awarded.length) {
+        state.scoreFlashIndex = awarded[0];
+        state.scoreFlashIndices = awarded;
+        state.scoreFlashUntil = Date.now() + 1500;
+      }
+      state.round3Results[state.round3Question] = {
+        submissions: state.round3Submissions.map(submission => submission ? { ...submission } : null),
+        judgments: [...state.round3Judgments],
+        points
+      };
+      state.round3ElapsedMs = Math.max(0, Date.now() - state.round3StartedAt);
+      state.round3Mode = "result";
+      state.phase = "round3Result";
+      state.timerRunning = false;
+      publish();
     }
     function beginTurn(player) {
       state.phase = "playing";
@@ -972,6 +1812,60 @@
       if (action === "round2-back-result" && state.phase === "round2Scoreboard") {
         state.phase = "round2Result";
         publish();
+        return;
+      }
+      if (action === "back-round1" && state.phase === "round2Scoreboard") {
+        state.phase = "final";
+        publish();
+        return;
+      }
+      if (action === "finish-round3" && state.phase === "round3Result" && state.round3Question === ROUND3_QUESTIONS.length - 1) {
+        state.phase = "round3Complete";
+        publish();
+        return;
+      }
+      if (action === "go-round3") {
+        state.phase = state.phase === "round4"
+          ? "round3Complete"
+          : state.phase === "round3Complete" && state.round3Results[ROUND3_QUESTIONS.length - 1]
+            ? "round3Result"
+            : "round3Intro";
+        publish();
+        return;
+      }
+      if (action === "go-round4" && state.phase === "round3Complete") {
+        state.phase = "round4";
+        publish();
+        return;
+      }
+      if (action === "round4-start") { startRound4(); return; }
+      if (action === "round4-question-start") { revealRound4Question(); return; }
+      if (action === "round4-clock-start") { startRound4QuestionClock(); return; }
+      if (action === "round4-main-grade" && button) {
+        judgeRound4Main(button.dataset.correct === "1");
+        return;
+      }
+      if (action === "round4-steal-grade" && button) {
+        judgeRound4Steal(button.dataset.correct === "1");
+        return;
+      }
+      if (action === "round4-next-question") { advanceRound4Question(); return; }
+      if (action === "round4-next-turn") { nextRound4Turn(); return; }
+      if (action === "round4-tie-start") { startRound4TieQuestion(); return; }
+      if (action === "round4-tie-clock-start") { startRound4TieClock(); return; }
+      if (action === "round4-tie-grade" && button) {
+        judgeRound4Tie(button.dataset.correct === "1");
+        return;
+      }
+      if (action === "start-round3") { startRound3(); return; }
+      if (action === "round3-close-answers") { closeRound3Answers(); return; }
+      if (action === "round3-grade" && button) {
+        gradeRound3Answer(Number(button.dataset.player), button.dataset.correct === "1");
+        return;
+      }
+      if (action === "round3-finalize") { finalizeRound3Question(); return; }
+      if (action === "next-round3-question" && state.phase === "round3Result" && state.round3Question < ROUND3_QUESTIONS.length - 1) {
+        startRound3Question(state.round3Question + 1);
         return;
       }
       if (action === "round2-start") { beginRound2(); return; }
@@ -1074,6 +1968,47 @@
       if (timerId) { clearInterval(timerId); timerId = null; }
       if (!isAdmin || !state.timerRunning) return;
       timerId = setInterval(() => {
+        if (state.phase === "round4") {
+          const now = Date.now();
+          const deadline = state.round4Mode === "question"
+            ? state.round4DeadlineAt
+            : ["stealWindow"].includes(state.round4Mode)
+              ? state.round4BuzzDeadlineAt
+              : ["tieBuzz", "tieAnswer"].includes(state.round4Mode)
+                ? state.round4TieDeadlineAt
+                : 0;
+          if (!deadline) return;
+          state.round4Seconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+          if (now >= deadline) {
+            if (state.round4Mode === "question") { judgeRound4Main(false); return; }
+            if (state.round4Mode === "stealWindow") { finishRound4WithoutSteal(); return; }
+            if (state.round4Mode === "tieBuzz") { nextRound4TieQuestion(); return; }
+            if (state.round4Mode === "tieAnswer") {
+              state.timerRunning = false;
+              if (timerId) clearInterval(timerId);
+              timerId = null;
+            }
+          }
+          persistState();
+          updateClock();
+          return;
+        }
+        if (state.phase === "round3") {
+          const now = Date.now();
+          const previousClueStage = state.round3ClueStage || 0;
+          state.round3ElapsedMs = Math.max(0, now - state.round3StartedAt);
+          state.round3ClueStage = Math.min(3, Math.floor(state.round3ElapsedMs / 8000));
+          state.round3Seconds = Math.max(0, Math.ceil((state.round3DeadlineAt - now) / 1000));
+          if (now >= state.round3DeadlineAt) {
+            state.round3Mode = "judging";
+            finalizeRound3Question();
+            return;
+          }
+          if (state.round3ClueStage !== previousClueStage) render();
+          persistState();
+          updateClock();
+          return;
+        }
         if (!state.timerRunning || state.seconds <= 1) {
           if (timerId) clearInterval(timerId);
           timerId = null;
